@@ -45,7 +45,7 @@
     { id: 'OZ741', who: '가족1', dir: 'in', dep: T(2026, 12, 18, 18, 5, 9), arr: T(2026, 12, 18, 22, 0, 7) },
     { id: 'KE658', who: '김태기·정영삼', dir: 'out', dep: T(2026, 12, 23, 21, 40, 7), arr: T(2026, 12, 23, 21, 40, 7) + 33e5 * 6, approx: true },
     { id: 'OZ741', who: '가족2', dir: 'in', dep: T(2026, 12, 27, 19, 35, 9), arr: T(2026, 12, 27, 23, 20, 7) },
-    { id: 'OZ744', who: '가족1·2', dir: 'out', dep: T(2027, 1, 2, 12, 25, 7), arr: T(2027, 1, 2, 19, 50, 9) },
+    { id: 'KE662', who: '가족1·2', dir: 'out', dep: T(2027, 1, 2, 12, 25, 7), arr: T(2027, 1, 2, 19, 50, 9) },
   ];
   const dur = ms => { const m = Math.max(1, Math.round(ms / 6e4)); return m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`; };
   const fl = document.getElementById('flCard'), clock = ms => { const t = new Date(ms); return String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0'); };
