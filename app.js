@@ -467,7 +467,7 @@ const OWE=[
 ];
 // 청구액이 바뀌기 전에 이미 받은 금액 — 금액이 바뀌어 "정산완료"가 풀려도 남은 금액은 (청구액 − 받은 금액)만 보여요.
 // 새 금액을 전액 받아 정산완료를 누르면 자동으로 전액 완료로 계산돼요. 이미 정산완료인 분은 여기에 적지 않아도 돼요.
-const RECEIVED={'윤성욱':2079450,'김태기':1466936,'정영삼':1546120};   // 부분 수령 중인 사람만 — 12/17·18 스파 추가 전 정산분(12/1까지 완료)은 받은 걸로 처리
+const RECEIVED={};   // 부분 수령 중인 사람만 (현재 없음 — 12/17·18 스파 추가분까지 전원 정산 완료)
 const oweLeft = o => Math.max(0, o.t - (RECEIVED[o.n]||0));            // 아직 받을 금액
 const payText = o => RECEIVED[o.n] ? `${o.n} → 윤우열 추가 ${won(oweLeft(o))}원 (총 ${won(o.t)}원 중 받은 ${won(RECEIVED[o.n])}원 제외)` : `${o.n} → 윤우열 ${won(o.t)}원`;
 
@@ -1383,7 +1383,7 @@ const prepaidTotal = Object.values(PREPAID).flat().reduce((a,it)=>a+it.amt,0);
 const paidKey = payText;
 // 코드 기준 정산완료 — 정산완료 표시는 기기별 저장이라, 확인된 완료 건은 여기에 적어 모든 기기에서 완료로 보이게 함.
 // 기기마다 처음 한 번만 반영하고(seeded), 이후 수금 담당이 해제하면 해제 상태 유지. 금액이 바뀌면(키 불일치) 자동으로 반영 안 됨
-const PAID_SEED = { '정유경': 1699424, '정유현': 1735802, '정영삼': 1546120, '장모님': 1002003, '김태기': 1466936, '윤성욱': 2079450, '이준영': 556272 };
+const PAID_SEED = { '정유경': 1699424, '정유현': 1735802, '정영삼': 1699475, '장모님': 1002003, '김태기': 1620291, '윤성욱': 2232805, '이준영': 556272 };
 (function(){
   store.seeded = store.seeded || {};
   OWE.forEach(o => { if(PAID_SEED[o.n] === o.t){ const k = paidKey(o); if(!store.seeded[k]){ store.seeded[k] = true; store.done[k] = true; } } });
