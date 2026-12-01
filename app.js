@@ -50,6 +50,9 @@ const GOLF=[
   van:{book:'200744758',amt:115452,per:28863,time:'05:50',
        route:'05:50 홀리데이인 파타야(베이타워) 출발(윤성욱) → 빌라 통부라 경유(윤우열·김태기·정영삼 승차) → 07:20 골프장 도착 · 07:56 티오프 → 라운드 후 빌라 통부라 경유 → 홀리데이인 파타야(베이타워) 복귀',
        pay:'완료 · 윤우열 선결제'}},
+ {d:'12/19',w:'토',loc:'pat',c:'Phoenix Gold Golf & CC',p:['윤성욱','정영삼','김태기'],tee:'12:08 확정',amt:420341,per:140114,adj:{'정영삼':140113},st:'ok',
+  book:'200917306',pid:'phoenix',later:true,note:'정산은 밴 확정 후',
+  char:'12/24와 같은 코스 — 1993년 개장한 27홀 클래식(마운틴·오션·레이크), Dennis Griffiths 설계. 망고·유칼립투스가 늘어선 파크랜드 구릉. 이번엔 18홀, 그린피+캐디+카트 포함. 12/19(토)는 요청 10:00 → 티오프 12:08 확정이라 한낮 라운드예요(더위·물 챙기기).'},
  {d:'12/21',w:'월',loc:'pat',c:'Siam CC Plantation',p:['윤우열','김태기','윤성욱','정영삼'],tee:'08:36 확정',amt:926794,per:231699,st:'ok',
   book:'200692610',pid:'siam',
   char:'2008년 개장, Schmidt-Curley 설계. 옛 농장(파인애플·타피오카) 부지라 <b>고저차가 크고 페어웨이는 넓으며 벙커가 거칠게</b> 놓여 있음 — 시암CC 4코스 중 언듈레이션이 가장 큰 편. 2015 타일랜드 오픈 개최. 티 선택이 스코어를 가름.',
@@ -313,9 +316,10 @@ const ITIN_A=[
    ['참고','Wonderfruit — 매년 12월 중순 파타야 인근 The Fields(시암CC 옆)에서 열리는 음악·예술 페스티벌. 우리 라운드 기간과 겹치면 시암CC 주변 교통·숙박 수요 증가 가능 → 12/18·21~23 이동 시 참고'],
    ['심야','가족1 3인 22:00 수완나품 도착 → 공항픽업(확정) → 통부라 ~00:30. 물·야식 미리 준비'],
   ]},
- {d:'19',w:'토',l:'파타야',e:'🏝️',t:'꼬란섬 (Koh Larn)',n:'가족1 통부라 도착 ~00:30',
+ {d:'19',w:'토',l:'파타야',e:'🏝️',t:'꼬란섬 (Koh Larn)',n:'가족1 통부라 도착 ~00:30 · ⛳ 골프 12:08 (윤성욱·정영삼·김태기)',
   rec:'꼬란 반나절 + 파타야 저녁',
   recd:[
+   ['⛳ 골프','피닉스 골드 12:08 티오프(18홀) · 윤성욱·정영삼·김태기 3명 · 예약 #200917306 · 윤우열 선결제. 왕복밴은 확정되면 이 카드에 안내해요'],
    ['가는 법','발리하이 선착장 일반 페리 30밧·45분 → 나반 선착장(요금 배에서). 스피드보트는 20분(왕복 대절 별도). 토·성수기엔 오전 배·막배 혼잡 → 늦은 오전 출발, 16:30경 복귀'],
    ['Plan A','사매(Samae) 비치 — 조용·물 맑음, 장모님에 적합. 나반에서 썽태우 약 40밧, 선베드+파라솔 100~150밧'],
    ['Plan B','따웬(Tawaen) 비치 — 편의시설·수상액티비티 풍부(제트스키·패러세일링·바나나보트·씨워킹). 활기차고 붐빔'],
@@ -1327,7 +1331,7 @@ const oweMax = Math.max(...OWE.map(o=>o.t));
 function owedItems(name){
   const items=[];
   GOLF.forEach(g=>{
-    if(g.amt && g.p.includes(name) && name!=='윤우열'){
+    if(g.amt && !g.later && g.p.includes(name) && name!=='윤우열'){
       items.push({label:`⛳ ${g.d} ${g.c}${g.d==='12/17'&&TENTATIVE[name]?' (임시)':''}`, amt:(g.adj&&g.adj[name])||g.per});
       if(g.van && !g.van.pending && (!g.van.riders || g.van.riders.includes(name))) items.push({label:`🚐 ${g.d} 왕복밴`, amt:g.van.per});
     }
@@ -1397,7 +1401,7 @@ function syncPayLocks(){
 function selfItems(){
   const name = '윤우열', items = [];
   GOLF.forEach(g=>{
-    if(g.amt && g.p.includes(name)){
+    if(g.amt && !g.later && g.p.includes(name)){
       items.push({label:`⛳ ${g.d} ${g.c}`, amt:g.per});
       if(g.van && !g.van.pending && (!g.van.riders || g.van.riders.includes(name))) items.push({label:`🚐 ${g.d} 왕복밴`, amt:g.van.per});
     }
@@ -1542,6 +1546,8 @@ function renderBudget(done, total){
   const paidSum = OWE.reduce((a,o)=> a + (store.done[paidKey(o)] ? o.t : (RECEIVED[o.n]||0)), 0), owner = selfTotal + prepaidTotal, doneAmt = paidSum + owner, left = T - doneAmt;
   const pct = T ? Math.round(doneAmt/T*100) : 0;
   $('bgTotal').innerHTML = won(T) + '<small>원</small>';
+  { const bl = $('bgLater'), lt = GOLF.filter(g=>g.later);
+    if(bl){ bl.hidden = !lt.length; bl.textContent = lt.map(g=>`➕ 정산 예정 · ${g.d} ${g.c} ${won(g.amt)}원 (${g.p.join('·')} · 인당 약 ${won(g.per)}원) — 왕복밴 확정 후 밴 비용과 함께 정산해요`).join(' / '); } }
   const allDone = left <= 0 && done === total;
   $('budgetHero').classList.toggle('all-done', allDone);
   $('bgNote').textContent = allDone ? `✅ 전원 정산완료 · 1인 평균 약 ${won(Math.round(T/10))}원` : `숙박 + 골프 + 차량 · 참가자 10명 · 1인 평균 약 ${won(Math.round(T/10))}원`;
@@ -1835,6 +1841,7 @@ try{ $('appVer').textContent = APP_VER; }catch(e){}
   };
   if(getShownCount() >= WN_MAX_SHOWS) return;   // 이미 이 버전을 충분히 봤음
   const WHATS_NEW=[
+    ['⛳','12/19(토) 골프 1라운드 추가 — 피닉스 골드','12/19 오후에 피닉스 골드(Phoenix Gold) 라운드가 하나 늘었어요. 윤성욱·정영삼·김태기 3명, 12:08 티오프(18홀)로 확정됐고 예약번호는 #200917306이에요. 이날 왕복밴은 확정되는 대로 골프 카드에 안내할게요'],
     ['✈️','1/2 귀국 항공편명 변경 — OZ744 → KE662','1/2(토) 방콕 12:25 출발 → 인천 19:50 도착 귀국편의 편명이 OZ744에서 KE662로 바뀌었어요. 출발·도착 시각은 그대로예요. 일정·공항 샌딩 밴 안내·첫 화면 비행기 카드에 모두 반영했어요'],
     ['✨','히어로 "별자리 잇기" — 별밤에 별을 눌러 이어 보세요','밤이 되면 하늘 오른쪽 위에 희미한 별이 몇 개 떠요(깃발자리·야자수자리·북두칠성 중 하나). 별을 하나씩 누르면 금빛으로 켜지고 선이 이어지다가, 다 켜면 별자리가 완성돼요. 점수도 목표도 없는 장난감이고, 놀이 도감에 "별자리 잇기"가 추가됐어요(전체 30가지)'],
     ['🕰️','히어로 "하늘 시간 돌리기" — 하루가 휙 지나가요','첫 화면 하늘을 손가락으로 꾹(0.5초) 누른 채 좌우로 밀어 보세요. 해와 달이 하늘을 가로지르고 하늘빛이 새벽 보라 → 아침 복숭아 → 낮 하늘 → 금빛 → 노을 주홍 → 별밤로 바뀌어요. 해·달 아래에 지금 보는 시각이 따라다니고, 손을 떼면 부드럽게 지금 시각으로 돌아와요. 점수도 목표도 없는 장난감이고 놀이 도감은 29가지가 됐어요'],
