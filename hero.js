@@ -63,7 +63,7 @@
   // 날씨·시각에 따라 켜지는 층(오늘 일정 장면, 새벽 안개, 바람)
   function layers(){
     const t = thai(), md = (t.getUTCMonth() + 1) + '/' + t.getUTCDate(), inTrip = Date.now() >= tripDate('depart').getTime() && Date.now() <= tripDate('end', true).getTime();
-    const scene = !inTrip ? '' : golfDays.has(md) ? 'golf' : md === '12/19' ? 'island' : md === '12/28' ? 'wat' : '';
+    const scene = !inTrip ? '' : md === '12/19' ? 'island' : golfDays.has(md) ? 'golf' : md === '12/28' ? 'wat' : '';
     if(scene) hero.dataset.scene = scene; else delete hero.dataset.scene;
     const c = cityNow(), [rise] = sunTimes(c[0], c[1], t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()), now = t.getUTCHours() * 60 + t.getUTCMinutes();
     if(now >= rise - 30 && now <= rise + 60) hero.dataset.mist = '1'; else delete hero.dataset.mist;

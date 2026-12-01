@@ -2348,3 +2348,5 @@ header.hero{-webkit-touch-callout:none}
 @keyframes hxCline{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.hx-cstar,.hx-cline{display:none}}
 header.hero.hero-off .hx-cline line{animation-play-state:paused}
+
+.cost-hero .bg-later{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;line-height:1.55}
