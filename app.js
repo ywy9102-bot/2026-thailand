@@ -101,6 +101,14 @@ const GOLF=[
        pay:'완료 · 윤우열 선결제'}},
 ];
 const GOLFERS=['윤우열','윤성욱','김태기','정영삼','정유경','정유현','이준영'];
+// 렛츠 릴랙스 스파 북파타야 — 골프 후 17:00 마사지 (윤우열 선결제). 프로그램별 가격에서 할인(인당 2,053.5원)을 뺀 금액을 각자 부담, 반올림 1원은 윤우열이 흡수
+const SPA = {
+  name:"Let's Relax Spa - Pattaya North", ko:'렛츠 릴렉스 스파 북파타야', addr:'240/9 Mu5 Nakluar, Banglamung, Chonburi Pattaya 20150', tel:'038 488 591 · 095 364 8277',
+  progs:{'드림':'드림 패키지 90분','골퍼스':'골퍼스 헤븐 135분'},
+  days:[
+   {d:'12/17',w:'목',time:'17:00',book:'200918366',amt:241408,free:'12/15(화) 18:00',p:{'윤우열':['드림',44026],'정영삼':['드림',44027],'김태기':['드림',44027],'윤성욱':['골퍼스',109328]}},
+   {d:'12/18',w:'금',time:'17:00',book:'200918369',amt:306710,free:'12/16(수) 18:00',p:{'윤우열':['드림',44027],'윤성욱':['드림',44027],'정영삼':['골퍼스',109328],'김태기':['골퍼스',109328]}},
+  ]};
 const PCOLOR={'윤우열':'#7FBFA6','윤성욱':'#B6A6D9','김태기':'#8AC0E4','정유경':'#E8C27A','정유현':'#EFA895','이준영':'#8FCFC2','정영삼':'#A9CF8E'};
 // 탭 접근성(WAI-ARIA): 선택한 탭만 Tab 키로 들어가고, 좌우 화살표·Home·End로 탭을 옮겨요. 반환값은 선택이 바뀔 때마다 부르는 동기화 함수
 function wireTabs(tabsEl, panelEl){
@@ -304,8 +312,9 @@ const ITIN_A=[
    ['Plan C','간단히 — Makro/Lotus 나 좀티엔에서 장보기 후 숙소'],
   ]},
  {...gday('12/17','파타야'),
-  rec:'성인 4인 라운드 → 저녁만',
+  rec:'성인 4인 라운드 → 17:00 스파 → 저녁',
   recd:[
+   ['💆 스파','17:00 렛츠 릴렉스 스파 북파타야 · 드림 패키지 90분(윤우열·정영삼·김태기) + 골퍼스 헤븐 135분(윤성욱) · 예약 #200918366 · 윤우열 선결제 · 4명이 같은 시각에 시작하도록 요청함'],
    ['참고','이 날은 윤우열·김태기·윤성욱·정영삼 모두 라운드 → 별도 낮 일정 없음'],
    ['단골','가볍게 — <a href="https://maps.app.goo.gl/xYRwmGCkng3GM44i8" target="_blank" rel="noopener">좀티엔 야시장 ↗</a>(17시~) 또는 <a href="https://maps.app.goo.gl/YvzrqPEMXuBsqgvt6" target="_blank" rel="noopener">세컨로드 푸드코트 ↗</a>'],
    ['Plan A','반 암퍼(Baan Amphur) 해변 해산물 — 사따힙 방향, 통부라 남쪽 10~15분. 현지인 픽·가성비'],
@@ -313,8 +322,9 @@ const ITIN_A=[
   ]},
  {...gday('12/18','파타야','가족1 도착 OZ741 18:05–22:00 · 공항픽업 확정'),
   van:{book:'200706954',per:32531,route:'23:00 수완나품 공항 입국장 2층 3·4번 게이트 사이 미팅(OZ741) → 빌라 통부라 (성인 4인 좌석 · 윤우열 명의)',note:'📄 예약확정서 확인 — 기사님이 차를 가져오느라 10~15분 기다릴 수 있어요. 공항 연락처 095-772-3924(19:00~05:00), 비상 086-902-0011. 팁 100바트 권장',pay:'인당 32,531원 · 정산 포함',label:'공항 픽업 밴 확정'},
-  rec:'골프 후 · 가족1 심야 합류',
+  rec:'골프 후 17:00 스파 · 가족1 심야 합류',
   recd:[
+   ['💆 스파','17:00 렛츠 릴렉스 스파 북파타야 · 드림 패키지 90분(윤우열·윤성욱) + 골퍼스 헤븐 135분(정영삼·김태기) · 예약 #200918369 · 윤우열 선결제'],
    ['낮','성인 4인 라운드(Siam CC Rolling Hills, 방람룽 방면)'],
    ['저녁','골퍼끼리 이른 저녁 — The Glass House(나 좀티엔·해변 테라스) 또는 림파 라팡(16일 미방문 시). <a href="https://maps.google.com/?q=The+Glass+House+Beach+Restaurant+Pattaya" target="_blank" rel="noopener">지도 ↗</a>'],
    ['참고','Wonderfruit — 매년 12월 중순 파타야 인근 The Fields(시암CC 옆)에서 열리는 음악·예술 페스티벌. 우리 라운드 기간과 겹치면 시암CC 주변 교통·숙박 수요 증가 가능 → 12/18·21~23 이동 시 참고'],
@@ -452,15 +462,15 @@ const TENTATIVE={};
 const OWE=[
  {n:'정유경',t:1699424,b:'숙박 935,425 + 골프 581,956 + 차량 182,043'},
  {n:'정유현',t:1735802,b:'숙박 935,425 + 골프 618,334 + 차량 182,043'},
- {n:'윤성욱',t:2079450,b:'골프 1,904,637 + 차량 174,813'},
- {n:'김태기',t:1466936,b:'골프 1,297,627 + 차량 169,309'},
- {n:'정영삼',t:1546120,b:'골프 1,297,629 + 차량 248,491'},
+ {n:'윤성욱',t:2232805,b:'골프 1,904,637 + 차량 174,813 + 스파 153,355'},
+ {n:'김태기',t:1620291,b:'골프 1,297,627 + 차량 169,309 + 스파 153,355'},
+ {n:'정영삼',t:1699475,b:'골프 1,297,629 + 차량 248,491 + 스파 153,355'},
  {n:'장모님',t:1002003,b:'숙박 935,424 + 차량 66,579'},
  {n:'이준영',t:556272,b:'골프 476,148 + 차량 80,124'},
 ];
 // 청구액이 바뀌기 전에 이미 받은 금액 — 금액이 바뀌어 "정산완료"가 풀려도 남은 금액은 (청구액 − 받은 금액)만 보여요.
 // 새 금액을 전액 받아 정산완료를 누르면 자동으로 전액 완료로 계산돼요. 이미 정산완료인 분은 여기에 적지 않아도 돼요.
-const RECEIVED={};   // 부분 수령 중인 사람만 (현재 없음 — 2026-12-01 12/19 추가분까지 전원 정산 완료)
+const RECEIVED={'윤성욱':2079450,'김태기':1466936,'정영삼':1546120};   // 부분 수령 중인 사람만 — 12/17·18 스파 추가 전 정산분(12/1까지 완료)은 받은 걸로 처리
 const oweLeft = o => Math.max(0, o.t - (RECEIVED[o.n]||0));            // 아직 받을 금액
 const payText = o => RECEIVED[o.n] ? `${o.n} → 윤우열 추가 ${won(oweLeft(o))}원 (총 ${won(o.t)}원 중 받은 ${won(RECEIVED[o.n])}원 제외)` : `${o.n} → 윤우열 ${won(o.t)}원`;
 
@@ -1340,6 +1350,7 @@ function owedItems(name){
       if(g.van && !g.van.pending && (!g.van.riders || g.van.riders.includes(name))) items.push({label:`🚐 ${g.d} 왕복밴`, amt:g.van.per});
     }
   });
+  if(name!=='윤우열') SPA.days.forEach(sd=>{ const q=sd.p[name]; if(q) items.push({label:`💆 ${sd.d} 스파 ${SPA.progs[q[0]]}`, amt:q[1]}); });
   const stayIdx = {'정유경':3,'정유현':4,'장모님':5};
   const stayLabel = ['🏨 통부라 2BR (10박)','🏨 티니디 5박','🏨 티니디 2박'];
   if(stayIdx[name]!=null){
@@ -1410,6 +1421,7 @@ function selfItems(){
       if(g.van && !g.van.pending && (!g.van.riders || g.van.riders.includes(name))) items.push({label:`🚐 ${g.d} 왕복밴`, amt:g.van.per});
     }
   });
+  SPA.days.forEach(sd=>{ const q=sd.p[name]; if(q) items.push({label:`💆 ${sd.d} 스파 ${SPA.progs[q[0]]}`, amt:q[1]}); });
   ['🏨 통부라 2BR (10박)','🏨 티니디 5박','🏨 티니디 2박'].forEach((l,i)=> items.push({label:l, amt:parseInt(T_STAY[i][2].replace(/,/g,''))}));
   items.push({label:'🚐 12/16 공항→파타야 (윤우열·김태기·정영삼)', amt:38844});
   items.push({label:'🚐 12/26 파타야→방콕 (무앙보란 경유)', amt:45042});
@@ -1418,9 +1430,9 @@ function selfItems(){
 }
 const selfTotal = selfItems().reduce((a,it)=>a+it.amt,0);
 function selfRowHTML(){
-  const items = selfItems(), cat = {stay:0, golf:0, car:0};
-  items.forEach(it => { cat[/^🏨/.test(it.label) ? 'stay' : /^⛳/.test(it.label) ? 'golf' : 'car'] += it.amt; });
-  const brk = `숙박 ${won(cat.stay)} + 골프 ${won(cat.golf)} + 차량 ${won(cat.car)}`;
+  const items = selfItems(), cat = {stay:0, golf:0, car:0, spa:0};
+  items.forEach(it => { cat[/^🏨/.test(it.label) ? 'stay' : /^⛳/.test(it.label) ? 'golf' : /^💆/.test(it.label) ? 'spa' : 'car'] += it.amt; });
+  const brk = `숙박 ${won(cat.stay)} + 골프 ${won(cat.golf)} + 차량 ${won(cat.car)} + 스파 ${won(cat.spa)}`;
   return `<div class="bar-row self" data-self="1">
       <div class="bar-head">
         <div class="bar-top"><span class="bar-nm">${dot('윤우열')}<span style="white-space:nowrap">윤우열</span> <span class="me-tag" title="수금 담당">💼 수금</span><span class="chip ok" aria-label="윤우열 정산완료">✅ 정산완료</span></span><span class="bar-amt">${won(selfTotal)}원</span></div>
@@ -1542,12 +1554,12 @@ $('whoamiChips').addEventListener('click', e=>{
 
 // ── 예산·경비: 전체 비용 · 정산 현황 · 항목별 비용 ──
 function budgetCats(){
-  const cat = {stay:0, golf:0, car:0}, add = it => { cat[/^🏨/.test(it.label) ? 'stay' : /^⛳/.test(it.label) ? 'golf' : 'car'] += it.amt; };
+  const cat = {stay:0, golf:0, car:0, spa:0}, add = it => { cat[/^🏨/.test(it.label) ? 'stay' : /^⛳/.test(it.label) ? 'golf' : /^💆/.test(it.label) ? 'spa' : 'car'] += it.amt; };
   OWE.forEach(o => owedItems(o.n).forEach(add)); selfItems().forEach(add); Object.values(PREPAID).flat().forEach(add);
   return cat;
 }
 function renderBudget(done, total){
-  const cat = budgetCats(), T = cat.stay + cat.golf + cat.car;
+  const cat = budgetCats(), T = cat.stay + cat.golf + cat.car + cat.spa;
   const paidSum = OWE.reduce((a,o)=> a + (store.done[paidKey(o)] ? o.t : (RECEIVED[o.n]||0)), 0), owner = selfTotal + prepaidTotal, doneAmt = paidSum + owner, left = T - doneAmt;
   const pct = T ? Math.round(doneAmt/T*100) : 0;
   $('bgTotal').innerHTML = won(T) + '<small>원</small>';
@@ -1555,7 +1567,7 @@ function renderBudget(done, total){
     if(bl){ bl.hidden = !lt.length; bl.textContent = lt.map(g=>`➕ 정산 예정 · ${g.d} ${g.c} ${won(g.amt)}원 (${g.p.join('·')} · 인당 약 ${won(g.per)}원)${g.van?` + 왕복밴 ${won(g.van.amt)}원 (인당 ${won(g.van.per)}원${g.van.pending?', 견적서·확정 전':''})`:''} — 왕복밴이 확정되면 함께 정산해요`).join(' / '); } }
   const allDone = left <= 0 && done === total;
   $('budgetHero').classList.toggle('all-done', allDone);
-  $('bgNote').textContent = allDone ? `✅ 전원 정산완료 · 1인 평균 약 ${won(Math.round(T/10))}원` : `숙박 + 골프 + 차량 · 참가자 10명 · 1인 평균 약 ${won(Math.round(T/10))}원`;
+  $('bgNote').textContent = allDone ? `✅ 전원 정산완료 · 1인 평균 약 ${won(Math.round(T/10))}원` : `숙박 + 골프 + 차량 + 스파 · 참가자 10명 · 1인 평균 약 ${won(Math.round(T/10))}원`;
   const seg = (v,c) => v > 0 ? `<i style="flex:${v};background:${c}"></i>` : '';
   $('bgStack').innerHTML = seg(paidSum,'#7FD8A4') + seg(owner,'#8FB7E8') + seg(left,'#E3C169');
   $('bgLegend').innerHTML =
@@ -1565,7 +1577,7 @@ function renderBudget(done, total){
   $('bgDone').innerHTML = won(doneAmt) + '<small>원</small>'; $('bgDonePct').textContent = `전체의 ${pct}%`;
   $('bgLeft').innerHTML = won(left) + '<small>원</small>';
   $('oweSettled').textContent = done === total ? '✅ 전원 정산완료' : `${total-done}명 입금 대기`;
-  const rows = [['🏨','숙박',cat.stay],['⛳','골프',cat.golf],['🚐','차량',cat.car]];
+  const rows = [['🏨','숙박',cat.stay],['⛳','골프',cat.golf],['🚐','차량',cat.car],['💆','스파',cat.spa]];
   $('bgCats').innerHTML = rows.map(([e,n,v]) => { const p = T ? Math.round(v/T*100) : 0;
     return `<div class="bg-cat"><span class="bc-n">${e} ${n}</span><b>${won(v)}원</b><span class="bc-p">${p}%</span><div class="bc-t"><i style="width:${p}%"></i></div></div>`; }).join('');
 }
@@ -1642,7 +1654,7 @@ $('bars').addEventListener('click', async e=>{
 // 가로 스크롤되는 표는 키보드로도 스크롤할 수 있게 포커스를 줘요
 document.querySelectorAll('.scr').forEach(el => { if(!el.hasAttribute('tabindex')){ const h = el.closest('.cost-tbl') && el.closest('.cost-tbl').querySelector('.cost-tbl-h'); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', (h ? h.textContent.replace(/\s+/g,' ').trim() : '표') + ' (좌우로 스크롤)'); } });
 // 정산 상세표 접이식
-['ctStay','ctGolf','ctCar'].forEach(id=>{
+['ctStay','ctGolf','ctCar','ctSpa'].forEach(id=>{
   const box = $(id); if(!box) return;
   const h = box.querySelector('.cost-tbl-h'), scr = box.querySelector('.scr');
   h.addEventListener('click', ()=>{
@@ -1656,6 +1668,9 @@ $('tStay').innerHTML = `<tr><th>항목</th><th>합계</th><th>윤우열</th><th>
 
 $('tGolf').innerHTML = `<tr><th>날짜</th><th>코스</th><th>금액</th><th>인당</th></tr>`+
  GOLF.map(g=>`<tr><td data-l="날짜">${g.d}</td><td data-l="코스">${g.c}${g.st==='todo'?' <span class="chip todo">견적대기</span>':''}</td><td class="n" data-l="금액">${g.amt?won(g.amt):'TBD'}</td><td class="n" data-l="인당">${g.per?won(g.per):'TBD'}</td></tr>`).join('');
+
+$('tSpa').innerHTML = `<tr><th>날짜</th><th>이름</th><th>프로그램</th><th>인당</th></tr>`+
+ SPA.days.map(sd=>Object.entries(sd.p).map(([n,q])=>`<tr><td data-l="날짜">${sd.d} ${sd.time}</td><td data-l="이름">${n}</td><td data-l="프로그램">${SPA.progs[q[0]]}</td><td class="n" data-l="인당">${won(q[1])}</td></tr>`).join('')+`<tr><td data-l="날짜">${sd.d}</td><td data-l="이름" colspan="2">합계 (#${sd.book})</td><td class="n" data-l="인당">${won(sd.amt)}</td></tr>`).join('');
 
 $('tCar').innerHTML = `<tr><th>구분</th><th>내용</th><th>금액</th><th>상태</th></tr>`+
  T_CAR.map(r=>`<tr><td data-l="구분">${r[0]}</td><td data-l="내용">${r[1]}</td><td class="n" data-l="금액">${r[2]}</td><td data-l="상태"><span class="chip ${r[3]}">${r[4]}</span></td></tr>`).join('');
@@ -1846,6 +1861,7 @@ try{ $('appVer').textContent = APP_VER; }catch(e){}
   };
   if(getShownCount() >= WN_MAX_SHOWS) return;   // 이미 이 버전을 충분히 봤음
   const WHATS_NEW=[
+    ['💆','12/17·12/18 골프 후 스파 예약 — 렛츠 릴렉스 북파타야','두 날 모두 라운드를 마친 뒤 17:00에 렛츠 릴렉스 스파 북파타야에서 마사지를 받아요. 12/17은 드림 패키지(90분) 3명 + 골퍼스 헤븐(135분) 1명, 12/18은 드림 패키지 2명 + 골퍼스 헤븐 2명이에요. 일정 탭의 그날 카드에서 확인하세요'],
     ['⛳','12/19(토) 골프 1라운드 추가 — 피닉스 골드','12/19 오후에 피닉스 골드(Phoenix Gold) 라운드가 하나 늘었어요. 윤성욱·정영삼·김태기 3명, 12:08 티오프(18홀)로 확정됐고 예약번호는 #200917306이에요. 이날 왕복밴(#200917785)도 확정돼서 10:00 홀리데이인 파타야에서 출발해요 — 자세한 경로는 골프 카드에서 확인하세요'],
     ['✈️','1/2 귀국 항공편명 변경 — OZ744 → KE662','1/2(토) 방콕 12:25 출발 → 인천 19:50 도착 귀국편의 편명이 OZ744에서 KE662로 바뀌었어요. 출발·도착 시각은 그대로예요. 일정·공항 샌딩 밴 안내·첫 화면 비행기 카드에 모두 반영했어요'],
     ['✨','히어로 "별자리 잇기" — 별밤에 별을 눌러 이어 보세요','밤이 되면 하늘 오른쪽 위에 희미한 별이 몇 개 떠요(깃발자리·야자수자리·북두칠성 중 하나). 별을 하나씩 누르면 금빛으로 켜지고 선이 이어지다가, 다 켜면 별자리가 완성돼요. 점수도 목표도 없는 장난감이고, 놀이 도감에 "별자리 잇기"가 추가됐어요(전체 30가지)'],
