@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-02T17:46:15+00:00",
- "date": "2026-12-03",
+ "updated": "2026-12-03T21:44:13+00:00",
+ "date": "2026-12-04",
  "items": [
+  {
+   "cat": "travel",
+   "title": "썬푸꾸옥항공, 다낭발 서울·방콕 첫 국제선 취항…2027년 1월 15일부터 매일 왕복 1회 운항",
+   "src": "데일리매거진",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBzUVMzcWlGYUdSbFg4c0JXLVUycG9rdkU5OEMzckZFLWd0UmZVVERybnc4LVpqTzVPY21VajgtbTlOUmwwSFBPbEJlS0JIb0ZiT09ZZDV3aHhDNjh3dFotY3VCbk5hbmEzeXpHOUcxbkE0cmlIY2RqcGZ2cw?oc=5",
+   "ts": "2026-12-03T07:22:03+00:00"
+  },
   {
    "cat": "travel",
    "title": "[D-BIZ 글로벌 뉴스] 썬푸꾸옥항공, 다낭발 서울·방콕 첫 국제선 취항",
@@ -10,18 +17,18 @@
    "ts": "2026-12-02T13:38:07+00:00"
   },
   {
-   "cat": "travel",
-   "title": "썬푸꾸옥항공, 다낭-인천·방콕 첫 국제선 취항…1월 15일 운항 시작",
-   "src": "국제뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyRUJ1RUNXZjR2UEthbDI5NGQtNUxYVHFfTFhCTzQ4OW5TM3hLdTMzazB1VkN6U0lSNUpUX281dVMzcmJsMF9IV2pTbkpORFJmemY0Mzd6QUE2c0ZvS3czZHQ4NWJrWVFxNnhpUzd3?oc=5",
-   "ts": "2026-12-01T12:50:31+00:00"
+   "cat": "breaking",
+   "title": "태국 휴양지 푸껫 상가서 한밤 화재…11명 사망·16명 부상 > 시애틀 뉴스/핫이슈",
+   "src": "SeattleN",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4wY2dfa3I5N0JkV3BJXzVtSEZTZmRZYTRRTUpZSmNtOHl5VkVhNGk5eG1BWTEyWU9mcUNoOXBtTzhXU3pPcXBkTzZWOURGWVNzT3FlR18yRm1xcGEtWWNFaklMNnpMM2hwczNZUklMZkk?oc=5",
+   "ts": "2026-12-02T20:49:12+00:00"
   },
   {
    "cat": "news",
-   "title": "태국관광청, 방콕 낮·밤 담은 홍보 영상 2편 공개…'Falling for You Again'",
-   "src": "국제뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVSlVnSHN4cFJmdzhlNHJqZ1V1bmhUaDFsRk4yMW5OakVQemVOZE9MQTJYaXRBQ1c3Q2FOeXI3VWhwdXZhbFI0a1pOUVE3YmwwT2JqNjJyUEM1am8wZnBoaDBEcmF3YXR3WUY2bTZR?oc=5",
-   "ts": "2026-12-02T06:55:32+00:00"
+   "title": "[D-BIZ 글로벌 뉴스] 방콕, 2027년 새해 맞이…\"전 세계 여행객 초대합니다\"",
+   "src": "데일리비즈온",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95UG84UzVCVkZteTVYRVF4LVAtTGxLX1Fya1R1UDlXVnBvRjlsSmF4bGZtSi00dnF6TWJFTHZ5eEN0RUFDWXdBcnlFV3IzRTF5bExkMm90MG5TQm4xS3g4Z3JkMHhTTWdNdGg5dA?oc=5",
+   "ts": "2026-12-03T06:09:49+00:00"
   },
   {
    "cat": "fx",
@@ -29,13 +36,6 @@
    "src": "https://www.newscenterkorea.com/",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ILWJFczdSdUlxVGFpaEFJR2ZBWG9uODRxb2hHcldLT25aQ291Z1YtanRNTG5nQTZRX05kWERoY283VkNmMWllNHZuaFBYNURmVVhYSjNUQUFkT2YxTzVqUTZ6NW42ZnJ0emhzVkRCc183UQ?oc=5",
    "ts": "2026-12-02T04:58:39+00:00"
-  },
-  {
-   "cat": "news",
-   "title": "태국관광청, 낮·밤 두 가지 테마로 구성한 방콕 신규 홍보 영상 2편 공개",
-   "src": "퍼블릭뉴스통신",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9HbHpEVFlNNXFpUFBQU1I4WkpYTkpCcDR2aUNTak5OMEhJODJyUWpTWVNUbWMycmpGN1R1TzlBb0lUY0theXMxQnJ2dXFzcWd0T1FNNmdRQm8wZFJNdGhpaGtfeS1vaW15ZGFZ?oc=5",
-   "ts": "2026-12-02T02:06:29+00:00"
   }
  ]
 }
