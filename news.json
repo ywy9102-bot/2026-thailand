@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-06T03:24:53+00:00",
- "date": "2026-12-06",
+ "updated": "2026-12-07T03:45:16+00:00",
+ "date": "2026-12-07",
  "items": [
+  {
+   "cat": "travel",
+   "title": "K-UAM, 방콕 ICAO 무대서 기술 생태계 공개… 항공안전기술원 주도 공동관에 13개 기관 집결",
+   "src": "한국데이터경제신문",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FLW1acFVMZm4tSEt6Y1RmZGlGOUE4d0paMUNkZTBkb3V3d2EwYWc3Y005Wm9lUzNHZHVzSWZMZ25XdnIzUG1CUmVqeXdXN000Z0NNUU5tWnFEeFV1RjI0QTRJaHVTUU4wc3V0ckZvX0_SAXRBVV95cUxPaU5Vcm5jZEQzRG9ZOXBzMEdSdWJkT0VIOFB0NmQ2eTB5NjNQOWV2TGpadzZYOEhxTjhNanBxdW5iazNicFRtZllyNl94bEt5SEpWTHE3WEFJUEk1ekFHdy1zRnZUalFUSThLdVdWZWFLQ3lKNQ?oc=5",
+   "ts": "2026-12-06T20:04:00+00:00"
+  },
+  {
+   "cat": "weather",
+   "title": "세계 주요 도시 곳곳 비·눈…방콕은 36도까지 올라 : 날씨",
+   "src": "재경일보",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0zSk1YTkhUcVNzMmVHS2JpaEE0VjRhOHFmX0JxQWx6YTBVRzNaekxSOEUxcDFkemRmWGd6LXFCXzdVNnhKa0x0MlhJVQ?oc=5",
+   "ts": "2026-12-04T06:19:15+00:00"
+  },
   {
    "cat": "travel",
    "title": "오세훈 서울시장, 선전·홍콩·상하이·방콕·도쿄 아시아 5개 도시 순방… 미래교통·수변·철도부지 개발 정책 점검",
@@ -18,24 +32,10 @@
   },
   {
    "cat": "travel",
-   "title": "썬푸꾸옥항공, 다낭발 서울·방콕 첫 국제선 취항",
-   "src": "이트레블뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1qNHQ2RjgzQ08tdmo0YmZhVFFLTW5hNi0yNkZLRUFid3h5ZE1vT3ppS0VDcEU4TDRyLTRVVGpRdV9ma2Q0?oc=5",
-   "ts": "2026-12-03T16:32:00+00:00"
-  },
-  {
-   "cat": "safety",
-   "title": "본에어 운영사 모비에이션, 한국 기업 대표로 태국 민간항공청 감사장 수상",
-   "src": "우리일보",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1OMmktajR0TFhZT09BQ2VPdEN4UnB3TEdiZlh1UzA0MFRlanhBVDRObU1Gb3RDQXlJYW0tZ2tvUG5wc2hCMlNNR3hEOTlBcEh2MjF0OC04bi1SMU92dnFWNHpGUQ?oc=5",
-   "ts": "2026-12-03T11:02:59+00:00"
-  },
-  {
-   "cat": "travel",
-   "title": "본에어, 태국 민간항공청 감사장 수상…AAM 발전 기여 인정",
-   "src": "숙박매거진",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TZzFsU3R1N0RQcXJ3X1VTRTNwajN6TWRfYS1JUEdDZS1mTXF5RlJWZW4xTzRrRnZWY0xHLWlHemotZlR0N3RaSVJFVVNkWlRBWktkbkdXQzN0TWYxb1luODBNcEswWGpIaEloVlgwcHdxUQ?oc=5",
-   "ts": "2026-12-04T00:53:50+00:00"
+   "title": "본에어, 태국 민간항공청 감사장 수상…한국 AAM 산업 대표로 협력 성과",
+   "src": "스타트업엔(StartupN)",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBVdXpsR0duNjA2Sy1QRE45QkJfWXMzdnZ4Y0NnS0F1bUtxWWJGVXBTRnFiVGtqSmtqZWsxZUprT25BV1ZSWFFfU1cyb1NyTWlPeC1lNzZrZkk2X1JHelhrSnZfWHRuWVZ00gFsQVVfeXFMTXNwWHQ1c0lEZ1dQNUZvQ3FMYkx2ZmFVc3hUU2JrRjFEZDdVR2dZaUdLY1FsMllyRXhIX0FEUWpJbTg1YWpjSlVOQndPZUt1cTNPcGhLcEl2eTNzYXU1RzRqRkJPY0xlZURvb1R6?oc=5",
+   "ts": "2026-12-04T06:27:36+00:00"
   }
  ]
 }
