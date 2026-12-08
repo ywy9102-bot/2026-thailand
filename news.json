@@ -1,41 +1,27 @@
 {
- "updated": "2026-12-07T03:45:16+00:00",
- "date": "2026-12-07",
+ "updated": "2026-12-08T07:50:48+00:00",
+ "date": "2026-12-08",
  "items": [
+  {
+   "cat": "weather",
+   "title": "세계 주요 도시 곳곳 비와 눈…방콕은 36도까지 올라 : 날씨",
+   "src": "재경일보",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1kNWlMeWZLempZNjF3VC1jLThvWUNQZFE4aDF0REk3TDZ0OWl3QzlDOV9abjVRREpCdVZVRVY3enR3c1pEOTdERC1Ucw?oc=5",
+   "ts": "2026-12-08T00:09:13+00:00"
+  },
+  {
+   "cat": "travel",
+   "title": "썬푸꾸옥항공, 다낭발 서울 방콕 첫 국제선 취항",
+   "src": "위드레저",
+   "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPdkJqeUpTQmVkbjFxMDZCMUw1LVBXUjZWcnZkR3E2TlFYbVFHSkFtTU42ajZjR0l1V00tQ3I0cFpBUHpucDRFQk9uRXhDZXZaaXZaaDNsVVh0d1lDbEIyTThGMjBkamlKQy1LUlRISzd4d1lnUGg0X3hCbVhwMENSTXpZWDlhdWJWblNxSmxZUFpYdGQyMVQ0d1FGanF0TU9neVZFOXRiMjgtSlNvelJ6VktJY0dqX0VEYTcxdG1PakQ1czhtMzZnWnZTeWMxMXFyZkVmTG40Zk1xRlNSMFJka0xnLUc1cEpZLVNId3BUdW56eElFQlVJNzliZ2ZuWnc2TjRxQjVKMmtpOW5MMzZYdExwTnJ2WEpzbEkxZzFlWXZ6LXAwM2tLaU5mNmVZVks1UGNGOXY1T0NPOVBSYzdZ?oc=5",
+   "ts": "2026-12-07T12:51:00+00:00"
+  },
   {
    "cat": "travel",
    "title": "K-UAM, 방콕 ICAO 무대서 기술 생태계 공개… 항공안전기술원 주도 공동관에 13개 기관 집결",
    "src": "한국데이터경제신문",
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FLW1acFVMZm4tSEt6Y1RmZGlGOUE4d0paMUNkZTBkb3V3d2EwYWc3Y005Wm9lUzNHZHVzSWZMZ25XdnIzUG1CUmVqeXdXN000Z0NNUU5tWnFEeFV1RjI0QTRJaHVTUU4wc3V0ckZvX0_SAXRBVV95cUxPaU5Vcm5jZEQzRG9ZOXBzMEdSdWJkT0VIOFB0NmQ2eTB5NjNQOWV2TGpadzZYOEhxTjhNanBxdW5iazNicFRtZllyNl94bEt5SEpWTHE3WEFJUEk1ekFHdy1zRnZUalFUSThLdVdWZWFLQ3lKNQ?oc=5",
    "ts": "2026-12-06T20:04:00+00:00"
-  },
-  {
-   "cat": "weather",
-   "title": "세계 주요 도시 곳곳 비·눈…방콕은 36도까지 올라 : 날씨",
-   "src": "재경일보",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0zSk1YTkhUcVNzMmVHS2JpaEE0VjRhOHFmX0JxQWx6YTBVRzNaekxSOEUxcDFkemRmWGd6LXFCXzdVNnhKa0x0MlhJVQ?oc=5",
-   "ts": "2026-12-04T06:19:15+00:00"
-  },
-  {
-   "cat": "travel",
-   "title": "오세훈 서울시장, 선전·홍콩·상하이·방콕·도쿄 아시아 5개 도시 순방… 미래교통·수변·철도부지 개발 정책 점검",
-   "src": "디스커버리뉴스(DISCOVERYNEWS)",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0tQVZjWl9DN04waWg1X3JsWDg1ZF9GMjVfR1dHQ1FHRkZDTks1UHhnaC1JQUFsejlselhVZnBycUtlclJRTkVXeDJtR3B6QklNMnR4NGpKUGFQdkFLUmJRbWtwWWxIYnZUb3BQTWN5THV5Zw?oc=5",
-   "ts": "2026-12-05T01:20:01+00:00"
-  },
-  {
-   "cat": "travel",
-   "title": "K-UAM, 국제 항공안전 협력 확대… 방콕 ICAO 심포지엄서 13개 기관 기술 공개",
-   "src": "미디어원",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBCRjRRNGFzUFpmdlFTZVhCOXhmZ2w4TDF0OW5EMS1WMDlJckZaam9RQmVNTWRnM1BFSkoyekhiV0hlRFdaX2c1dllCRlZXOUFNa2JlcThnM3VrdnZBZzFIbGdfbllzYm1f?oc=5",
-   "ts": "2026-12-04T23:28:58+00:00"
-  },
-  {
-   "cat": "travel",
-   "title": "본에어, 태국 민간항공청 감사장 수상…한국 AAM 산업 대표로 협력 성과",
-   "src": "스타트업엔(StartupN)",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBVdXpsR0duNjA2Sy1QRE45QkJfWXMzdnZ4Y0NnS0F1bUtxWWJGVXBTRnFiVGtqSmtqZWsxZUprT25BV1ZSWFFfU1cyb1NyTWlPeC1lNzZrZkk2X1JHelhrSnZfWHRuWVZ00gFsQVVfeXFMTXNwWHQ1c0lEZ1dQNUZvQ3FMYkx2ZmFVc3hUU2JrRjFEZDdVR2dZaUdLY1FsMllyRXhIX0FEUWpJbTg1YWpjSlVOQndPZUt1cTNPcGhLcEl2eTNzYXU1RzRqRkJPY0xlZURvb1R6?oc=5",
-   "ts": "2026-12-04T06:27:36+00:00"
   }
  ]
 }
