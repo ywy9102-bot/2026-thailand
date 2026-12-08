@@ -2350,3 +2350,35 @@ header.hero{-webkit-touch-callout:none}
 header.hero.hero-off .hx-cline line{animation-play-state:paused}
 
 .cost-hero .bg-later{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;line-height:1.55}
+
+/* 준비물 카드(첫 화면) — 코랄·붉은 노을색 + 은은하게 빛나는 금빛 테두리 */
+.pack-card{position:relative;min-height:72px;gap:12px;padding:13px 14px;border:1.5px solid #FFD98A;border-radius:14px;
+  background:linear-gradient(135deg,#C2410C 0%,#A93226 100%);color:#fff;
+  box-shadow:0 0 0 1px rgba(255,217,138,.35),0 0 14px 1px rgba(255,170,90,.4),0 6px 16px rgba(0,0,0,.3)}
+.pack-card::after{content:"";position:absolute;inset:-2px;border-radius:16px;pointer-events:none;
+  box-shadow:0 0 22px 3px rgba(255,190,110,.6);opacity:.15;animation:packGlow 5s ease-in-out infinite}
+@keyframes packGlow{0%,100%{opacity:.15}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.pack-card::after{animation:none;opacity:.5}}
+.pack-card:hover{background:linear-gradient(135deg,#C2410C 0%,#A93226 100%);border-color:#FFE7B0}
+.pack-card .pc-txt b{color:#fff}
+.pack-card .pc-txt span{color:#FFF1D6}
+.pack-card .pc-go{color:#fff}
+/* 준비물 시트 */
+.pk-list{list-style:none;margin:0;padding:0 2px 0 0;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pk-gh{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:10px 4px;border:none;border-top:1px solid var(--line);background:none;font:inherit;font-weight:800;font-size:15px;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk-g:first-child .pk-gh{border-top:none}
+.pk-ge{flex:none;font-size:18px;line-height:1}
+.pk-tag{flex:none;font-size:12px;font-weight:700;color:var(--gold-text);background:var(--gold-s);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.pk-n{margin-left:auto;flex:none;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--jade-d);background:var(--jade-s);border-radius:99px;padding:3px 10px}
+.pk-n.full{background:var(--jade);color:#fff}
+.pk-chev{flex:none;font-size:13px;color:var(--ink3);transition:transform .2s ease}
+.pk-gh[aria-expanded=false] .pk-chev{transform:rotate(-90deg)}
+.pk-it{display:flex;gap:11px;align-items:flex-start;width:100%;min-height:50px;padding:10px 4px 10px 6px;border:none;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk-box{flex:none;width:24px;height:24px;margin-top:1px;border:2px solid var(--ink3);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;line-height:1}
+.pk-it[aria-checked=true] .pk-box{background:var(--jade);border-color:var(--jade)}
+.pk-it[aria-checked=true] .pk-box::before{content:"✓"}
+.pk-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pk-t{font-size:15px;font-weight:700;line-height:1.35}
+.pk-d{font-size:13.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.pk-it[aria-checked=true] .pk-t,.pk-it[aria-checked=true] .pk-d{text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink3)}
+
