@@ -302,7 +302,7 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
       ok('바람 구름: 풍속 2km/h면 느려짐(--wf > 1)', await o.page.evaluate(() => parseFloat(document.querySelector('header.hero').style.getPropertyValue('--wf')) > 1));
       await o.ctx.close();
       o = await mk('2026-12-18T20:00:00+07:00');
-      ok('하늘 위 비행기: OZ741 비행 중(12/18 20:00)에 표시', await o.page.evaluate(() => { const e = document.querySelector('.hx-plane'); const c = document.getElementById('flCard'); return !e.hidden && !c.hidden && /OZ741/.test(c.textContent) && /^도착까지/.test(document.getElementById('flT').textContent); }));
+      ok('하늘 위 비행기: KE667 비행 중(12/18 20:00)에 표시', await o.page.evaluate(() => { const e = document.querySelector('.hx-plane'); const c = document.getElementById('flCard'); return !e.hidden && !c.hidden && /KE667/.test(c.textContent) && /^도착까지/.test(document.getElementById('flT').textContent); }));
       await o.ctx.close();
       o = await mk('2026-12-20T20:00:00+07:00'); ok('하늘 위 비행기: 비행이 없는 시각에는 숨김', await o.page.evaluate(() => document.querySelector('.hx-plane').hidden && document.getElementById('flCard').hidden)); await o.ctx.close();
       o = await mk('2026-12-31T23:59:55+07:00');
