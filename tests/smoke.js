@@ -22,7 +22,7 @@ function serve() {
   });
 }
 
-const SHEETS = [['__openPlay', 'playScrim'], ['__openFoodMap', 'foodScrim'], ['__openStory', 'storyScrim'], ['__openCompass', 'compassScrim'], ['__openThai', 'thaiScrim'], ['__openScore', 'scoreScrim'], ['__openChill', 'chillScrim'], ['__openHistory', 'historyScrim'], ['__openTrailer', 'trailerScrim'], ['__openNews', 'newsScrim']];
+const SHEETS = [['__openPack', 'packScrim'], ['__openPlay', 'playScrim'], ['__openFoodMap', 'foodScrim'], ['__openStory', 'storyScrim'], ['__openCompass', 'compassScrim'], ['__openThai', 'thaiScrim'], ['__openScore', 'scoreScrim'], ['__openChill', 'chillScrim'], ['__openHistory', 'historyScrim'], ['__openTrailer', 'trailerScrim'], ['__openNews', 'newsScrim']];
 const TABS = ['golf', 'itin', 'stay', 'cost', 'todo'];
 
 async function open(browser, base, w, h, opt = {}) {
@@ -86,6 +86,25 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
         await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await page.waitForTimeout(450);
       }
       ok('시트 전체: 콘솔·페이지 오류 없음', errs.length === 0, errs);
+      await ctx.close();
+    }
+    // 2b) 준비물: 첫 화면 카드 → 시트 → 항목 누르면 취소선·확인 처리·저장
+    {
+      const { ctx, page, errs } = await open(browser, base, 390, 844);
+      const info = await page.evaluate(() => { const c = document.getElementById('packCard'); const r = c.getBoundingClientRect(); return { vis: c.offsetParent !== null && r.height >= 60, sum: document.getElementById('packSum').textContent, bar: !!document.querySelector('#packCard .bar, #packScrim .bar, #packScrim progress'), total: window.__packInfo().total }; });
+      ok('준비물: 첫 화면 카드가 보이고 진행률 막대는 없음', info.vis && !info.bar, info);
+      ok('준비물: 항목이 31개', info.total === 31, info);
+      await page.click('#packCard'); await page.waitForSelector('#packScrim.on'); await page.waitForTimeout(500);
+      await page.click('.pk-it[data-g="0"][data-i="0"]'); await page.waitForTimeout(150);
+      const r1 = await page.evaluate(() => { const b = document.querySelector('.pk-it[data-g="0"][data-i="0"]'); const t = b.querySelector('.pk-t'); return { checked: b.getAttribute('aria-checked'), line: getComputedStyle(t).textDecorationLine, sum: document.getElementById('packSum').textContent, saved: JSON.parse(localStorage.getItem('thai2026_todo_v1')).pack, dday: /D-\d/.test(document.getElementById('packScrim').textContent + document.getElementById('packCard').textContent) }; });
+      ok('준비물: 항목을 누르면 취소선이 그어지고 확인 처리·저장', r1.checked === 'true' && /line-through/.test(r1.line) && /^1\/31/.test(r1.sum) && Object.keys(r1.saved).length === 1, r1);
+      ok('준비물: D-숫자 표기가 없음', !r1.dday, r1);
+      await page.click('.pk-it[data-g="0"][data-i="0"]'); await page.waitForTimeout(150);
+      ok('준비물: 다시 누르면 확인 해제', await page.evaluate(() => document.querySelector('.pk-it[data-g="0"][data-i="0"]').getAttribute('aria-checked') === 'false' && /^0\/31/.test(document.getElementById('packSum').textContent)));
+      await page.click('.pk-it[data-g="0"][data-i="1"]'); await page.keyboard.press('Escape'); await page.waitForTimeout(450);
+      await page.reload(); await page.waitForTimeout(1500);
+      ok('준비물: 새로고침해도 확인 상태 유지', await page.evaluate(() => window.__packInfo().done === 1 && /^1\/31/.test(document.getElementById('packSum').textContent)));
+      ok('준비물: 콘솔·페이지 오류 없음', errs.length === 0, errs);
       await ctx.close();
     }
     // 3) 조각 파일이 막혀도 앱은 살아 있음
@@ -255,13 +274,6 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
       ok('오프라인이면 위에 띠가 뜸', await page.evaluate(() => !document.getElementById('offBar').hidden && /끊겼/.test(document.getElementById('offBar').textContent)));
       await page.context().setOffline(false); await page.evaluate(() => window.dispatchEvent(new Event('online'))); await page.waitForTimeout(200);
       ok('다시 연결되면 띠가 사라짐', await page.evaluate(() => document.getElementById('offBar').hidden));
-      await ctx.close();
-    }
-    // 4-1d3b) "오늘 일정" 카드: 태국 낮 시간에도 오늘 날짜의 일정이 나와야 함(UTC 날짜 오류 재발 방지)
-    for (const [clock, want] of [['2026-12-28T13:00:00+07:00', '12/28'], ['2026-12-28T01:00:00+07:00', '12/28'], ['2026-12-28T23:30:00+07:00', '12/28'], ['2026-12-17T10:00:00+07:00', '12/17']]) {
-      const { ctx, page } = await open(browser, base, 390, 844, { clock });
-      const r = await page.evaluate(() => ({ tag: document.getElementById('ncTag').textContent, t: document.getElementById('ncT').textContent }));
-      ok(`오늘 일정 카드(${clock.slice(5, 16)} 태국): 오늘(${want}) 일정이 "오늘"로`, /오늘/.test(r.tag) && r.t.startsWith(want));
       await ctx.close();
     }
     // 4-1d4) 히어로 연출: 오늘의 달 · 실제 일몰 하늘 · 도시 실루엣 · 열기 아지랑이 · 기울기
@@ -640,7 +652,7 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
     // 4-2) 읽어보는 카드: 홈 제목은 처음부터 보이고, 열면 오늘의 추천 4장
     {
       const { ctx, page } = await open(browser, base, 390, 844);
-      ok('홈 놀이터 카드: "오늘의 이야기 · 제목"이 보임', /^오늘의 이야기 · .{2,}/.test(await page.evaluate(() => (document.querySelector('#playCard .pc-txt span') || {}).textContent || '')));
+      ok('홈 놀이터 카드: 한 줄 "오늘 이야기 · 태국 정보 등"이 보이고, 오늘의 이야기 제목은 안내 문구에 담김', await page.evaluate(() => (document.querySelector('#playCard .pc-txt span') || {}).textContent === '오늘 이야기 · 태국 정보 등' && /오늘의 이야기 .{2,}/.test(document.getElementById('playCard').getAttribute('aria-label') || '')));
       await page.evaluate(() => window.__openStory()); await page.waitForSelector('#storyScrim.on', { timeout: 6000 }); await page.waitForTimeout(500);
       ok('읽어보는 카드: 오늘의 추천이 4장', (await page.evaluate(() => window.__storyInfo().n)) === 4, await page.evaluate(() => window.__storyInfo()));
       await ctx.close();

@@ -952,66 +952,6 @@ window.__ensureRain = (function(){
   $('updMini').textContent = `${date} ${d.getHours()}시 최종`;
 })();
 
-// 오늘/다음 일정 프리뷰 카드
-(function(){
-  const stripTag = s => (s||'').replace(/<[^>]*>/g,'');
-  const mkDate = (mon,day,year) => new Date(`${year}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}T00:00:00+07:00`);
-  const all = [
-    ...ITIN_A.map(x=>({...x, mon:12, yr:2026})),
-    ...ITIN_B.map(x=>({...x, mon:12, yr:2026})),
-    ...ITIN_C.map(x=>({...x, mon:1, yr:2027})),
-  ].map(x=>({...x, date:mkDate(x.mon,+x.d,x.yr)}));
-  // "오늘"은 태국(UTC+7) 날짜 기준: 일정 날짜와 같은 방식으로 비교해요(예전엔 UTC 날짜라 낮 시간에 다음 날 일정이 "오늘"로 나왔어요)
-  const now = new Date(), todayKey = new Date(Date.now() + 7 * 36e5).toISOString().slice(0,10);
-  const keyOf = x => `${x.yr}-${String(x.mon).padStart(2,'0')}-${String(x.d).padStart(2,'0')}`;
-  let match = all.find(x=>keyOf(x)===todayKey);
-  let tag = match ? '📍 오늘 일정' : null;
-  if(!match){ match = all.find(x=>x.date>now); tag = match ? '다음 일정' : null; }
-  const card = $('nextCard');
-  if(match){
-    $('ncTag').textContent = tag;
-    $('ncE').textContent = match.e||'📌';
-    $('ncT').textContent = `${match.mon}/${match.d}(${match.w}) ${stripTag(match.t)}`;
-    card.style.display='flex';
-    const isTodayMatch = tag && tag.indexOf('오늘') > -1;
-    card.addEventListener('click', ()=>{
-      haptic('tap'); go($('tb-itin'));
-      if(isTodayMatch) setTimeout(()=>{ const td=document.querySelector('#itin .day.today');
-        if(td) td.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }, 420);
-    });
-  } else {
-    $('ncTag').textContent='🎉';
-    $('ncE').textContent='';
-    $('ncT').textContent='여행 완료! 다들 수고하셨습니다';
-    card.style.display='flex';
-    card.style.cursor='default';
-  }
-})();
-
-// 출발 전 준비물 프리뷰 카드 — 출발 전까지만 노출 (여행 중엔 확인용이라 숨김), D-day에 맞는 다음 준비물 안내
-(function(){
-  const card = $('prepCard'); if(!card) return;
-  const now = new Date(), dep = tripDate('depart');
-  if(now >= dep) return;  // 출발 후에는 표시하지 않음
-  const grp = TODO.find(g=>g.g==='🧳 출발 준비'); if(!grp) return;
-  const daysLeft = Math.ceil((dep - now)/864e5);
-  const parsed = grp.items.map(s=>{ const m=s.match(/^D-(\d+)\s*—\s*(.+)$/); return m?{s, d:+m[1], txt:m[2]}:null; }).filter(Boolean);
-  const unchecked = parsed.filter(x=>!store.done[x.s]);
-  if(!unchecked.length){
-    $('pcTag').textContent='🎒 출발 준비';
-    $('pcT').textContent='다 챙겼어요! 이제 설레는 일만 남았어요';
-    card.style.display='flex'; card.style.cursor='default';
-    return;
-  }
-  const due = unchecked.filter(x=>daysLeft<=x.d).sort((a,b)=>a.d-b.d);
-  const upcoming = unchecked.filter(x=>daysLeft>x.d).sort((a,b)=>b.d-a.d);
-  const pick = due[0] || upcoming[0];
-  $('pcTag').textContent = due[0] ? `🎒 D-${pick.d} 준비` : `🎒 D-${pick.d}까지`;
-  $('pcT').textContent = pick.txt;
-  card.style.display='flex';
-  card.addEventListener('click', ()=>{ haptic('tap'); go($('tb-todo')); });
-})();
-
 // golf cards
 function golfCard(g){
   // 파타야 라운드는 왕복밴으로 이동 → 골프장 주소보다 탑승 숙소(홀리데이인·통부라) 주소가 실용적
@@ -1859,6 +1799,7 @@ try{ $('appVer').textContent = APP_VER; }catch(e){}
   };
   if(getShownCount() >= WN_MAX_SHOWS) return;   // 이미 이 버전을 충분히 봤음
   const WHATS_NEW=[
+    ['🎒','첫 화면에 "준비물" 카드 — 출발 전 체크리스트','첫 화면 맨 위의 크리스마스 빛 "준비물" 카드를 누르면 서류·골프 장비·복장·세면도구·상비약·전자기기·공항 수하물까지 31개 항목이 분류별로 열려요. 첫 화면의 "다음 일정"·"D-14 준비" 카드는 없앴어요. 항목을 누르면 글자에 취소선이 그어지며 확인 처리되고, 확인한 내용은 이 폰에 저장돼요'],
     ['✈️','12/18 가족1 도착 항공편명 변경 — OZ741 → KE667','12/18(금) 인천 18:05 출발 → 방콕 수완나품 22:00 도착 편명이 OZ741에서 KE667로 바뀌었어요. 출발·도착 시각은 그대로예요. 공항 픽업 밴 미팅 시각도 예약확정서 기준 22:00으로 바뀌었어요. 일정·공항 픽업 안내·첫 화면 비행기 카드에 반영했어요'],
     ['💆','12/17·12/18 골프 후 스파 예약 — 렛츠 릴렉스 북파타야','두 날 모두 라운드를 마친 뒤 17:00에 렛츠 릴렉스 스파 북파타야에서 마사지를 받아요. 12/17은 드림 패키지(90분) 3명 + 골퍼스 헤븐(135분) 1명, 12/18은 드림 패키지 2명 + 골퍼스 헤븐 2명이에요. 라운드 후엔 골프밴이 통부라에 짐만 내려주고 홀리데이인까지 가서, 스파는 걸어서 가요. 일정 탭의 그날 카드에서 확인하세요'],
     ['⛳','12/19(토) 골프 1라운드 추가 — 피닉스 골드','12/19 오후에 피닉스 골드(Phoenix Gold) 라운드가 하나 늘었어요. 윤성욱·정영삼·김태기 3명, 12:08 티오프(18홀)로 확정됐고 예약번호는 #200917306이에요. 이날 왕복밴(#200917785)도 확정돼서 10:00 홀리데이인 파타야에서 출발해요 — 자세한 경로는 골프 카드에서 확인하세요'],
@@ -2141,7 +2082,7 @@ const FOODS = [
   const TITLES = ["방콕의 진짜 이름은 엄청 길어요", "에메랄드 불상은 옷을 갈아입어요", "왓 포의 와불은 길이 46m", "왓 아룬은 \"새벽\"이라는 뜻", "푸팟퐁 커리를 유명하게 만든 집", "망고 찰밥은 코코넛 밀크의 맛", "똠얌꿍은 허브의 맛", "팟타이는 나라가 키운 국민 음식", "인사는 두 손을 모아서", "머리는 높게, 발은 낮게", "왕실에 대한 존중", "툭툭 이름은 엔진 소리에서", "코끼리는 태국의 상징", "파타야는 어촌이었어요", "골프 천국 태국", "12월은 여행하기 좋은 계절", "새해 카운트다운은 강변과 쇼핑가에서", "편의점이 정말 많아요", "짜오프라야 강이 방콕의 길", "꽃시장은 밤에도 열려요", "마사지는 태국의 일상", "태국은 불교의 나라", "싱하 맥주의 사자", "쏨땀은 매운 파파야 샐러드", "맵기를 말로 조절하는 법", "무삥은 길거리 돼지고기 꼬치", "주황색 아이스 밀크티", "로티는 인도 이민자의 영향", "닭밥 하나로 줄 서는 집", "메뉴판의 \"++\"는 세금·봉사료", "팁은 의무가 아니에요", "방콕은 지상철·지하철이 편해요", "택시는 앱으로 부르면 편해요", "쇼핑몰은 정말 시원해요", "햇빛이 강해요", "전기와 시차 상식", "태국 달력은 불기", "하루에 두 번 국가가 나와요", "숟가락으로 먹는 태국 식사", "마이뺀라이는 \"괜찮아요\"", "고맙다는 말은 \"컵쿤\"", "주소 읽는 법: 쏘이와 타논", "마하나콘은 픽셀 건물", "짐 톰슨은 실크로 유명한 사람", "에라완 사당은 소원의 장소", "아유타야는 옛 수도", "차 거울에 걸린 꽃 화환", "벽에서 우는 도마뱀", "12월 말 쇼핑몰은 축제 분위기", "방콕 골프일은 새벽 출발", "파타야 골프장들"];
   const dayNo = () => { const k = new Date(Date.now() + 9 * 36e5); return Math.floor(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 864e5); };
   // 홈 화면 놀이터 카드에 "오늘의 이야기" 제목을 보여줘요(날짜가 바뀌면 다른 이야기)
-  function homeLine(){ const t = TITLES[dayNo() % TITLES.length], el = document.querySelector('#playCard .pc-txt span'); if(el && t) el.textContent = '오늘의 이야기 · ' + t; }
+  function homeLine(){ const t = TITLES[dayNo() % TITLES.length], el = document.querySelector('#playCard .pc-txt span'); if(el) el.textContent = '오늘 이야기 · 태국 정보 등'; const c = $('playCard'); if(c && t) c.setAttribute('aria-label', '놀이터 열기: 오늘의 이야기 ' + t + ', 태국 정보, 태국어, 라운드 기록장, 힐링 사운드'); }
   homeLine(); setInterval(homeLine, 36e5);
   const lf = () => { if(typeof window.__toast === 'function') window.__toast('📡','기능을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요', 2600); };
   const stub = (...a) => window.__loadChunk('foodmap').catch(() => {}).then(() => window.__loadChunk('story')).then(() => { if(window.__openStory === stub) throw new Error('chunk story'); window.__openStory(...a); }).catch(lf);
@@ -2386,6 +2327,118 @@ const FOODS = [
   const open = (...a) => window.__loadChunk('foodmap').then(() => window.__openFoodMap(...a), lf);
   window.__openFoodMap = open;
   const fc = $('foodMapCard'); if(fc) fc.addEventListener('click', () => { haptic('tap'); window.__fmFromCard = true; open(); });
+})();
+
+// ── 준비물: 첫 화면 카드 + 분류별 체크리스트 시트 (항목을 누르면 취소선이 그어지고 확인 처리, 이 폰에 저장) ──
+const PACK = [
+  { k:'doc', e:'🛂', t:'서류·결제·통신', it:[
+    ['신분·입국', '여권(유효기간 6개월 이상) · THIM 입국 서류', '도착 3일 전부터 작성, 완료 후 QR 캡처 저장'],
+    ['예약·증빙', '항공권 전자티켓 캡처 · 여행자보험 가입 증권'],
+    ['결제·통신', '해외결제 카드 1~2장 · 비상용 현금 · 로밍 또는 eSIM'] ] },
+  { k:'golf', e:'⛳', t:'골프 장비·팁', tag:'골프 참여자', it:[
+    ['클럽·백', '골프채 풀세트 · 골프백 · 항공 커버 · 이름표'],
+    ['신발', '골프화 · 여분 스파이크·렌치'],
+    ['라운드 소품', '골프공 · 티 · 볼마커 · 골프장갑 · 거리측정기'],
+    ['팁(바트 현금)', '캐디 1라운드 약 500바트 · 기사 팁 밴 1대당 약 300바트(공항밴·골프밴 모두)'] ] },
+  { k:'wear', e:'👕', t:'라운드 복장', tag:'골프 참여자', it:[
+    ['상·하의', '골프 상의(칼라 있는 반팔) · 골프 하의(반바지/얇은 바지)'],
+    ['속옷·양말', '속옷(쾌속 건조) · 골프양말'],
+    ['햇빛 차단', '자외선 차단 슬리브(쿨토시) · 넥쿨러'],
+    ['겉옷', '얇은 바람막이'] ] },
+  { k:'daily', e:'🧳', t:'일상복·사원', it:[
+    ['옷', '평상복 반팔 · 반바지 · 가벼운 긴바지 · 잠옷 · 속옷·양말 · 라운드 후 갈아입을 상의'],
+    ['신발·물놀이', '슬리퍼/샌들 · 수영복 · 비치타월'],
+    ['햇빛 차단', '모자/바이저 · 선글라스'],
+    ['사원 방문(12/28)', '어깨·무릎을 가리는 옷 · 얇은 스카프/숄'] ] },
+  { k:'wash', e:'🧴', t:'세면도구 (직접 챙겨오기)', it:[
+    ['샤워', '샴푸 · 린스(컨디셔너) · 바디워시 · 비누 · 샤워타월(샤워볼) · 세안 도구'],
+    ['구강·면도', '칫솔·치약 · 면도기 · 빗'],
+    ['기초 화장품', '스킨·로션'],
+    ['여성', '클렌징 제품 · 메이크업 제품(자외선 차단 쿠션/파우더) · 헤어 제품(헤어밴드·머리끈·핀·헤어 에센스)'] ] },
+  { k:'care', e:'💊', t:'위생·건강·상비약', it:[
+    ['자외선·벌레', '선크림(선스틱 포함) · 립밤 · 모기 기피제'],
+    ['컨디션', '이온음료 가루/전해질 정제 · 근육통 파스/마사지 크림 · 멀미약'],
+    ['소화·감기', '소화제 · 지사제 · 진통해열제 · 종합감기약 · 알레르기약'],
+    ['상처', '소독약 · 밴드'] ] },
+  { k:'elec', e:'🔌', t:'전자기기·충전', it:[
+    ['충전', '휴대폰 충전기 · 보조배터리 · 시계 충전기 · 멀티탭(태국 220V, 한국 플러그 대부분 그대로 사용 가능)'] ] },
+  { k:'air', e:'✈️', t:'공항·수하물 (대한항공 기준)', it:[
+    ['위탁 수하물', '골프백 + 가방 합산 무게 기준 · 합계 23kg 이하: 위탁 수하물 1개로 간주 · 합계 23kg 초과 ~ 32kg 이하: 1개로 간주, 무게 초과 요금(23~32kg) 부과'],
+    ['모닝캄 이상 회원', '위탁 수하물 1개 추가, 총 2개 (골프백·가방 각각 23kg)'],
+    ['휴대수하물', '휴대용 가방 1개 + 개인 소지품 1개, 총 무게 10kg 이내'],
+    ['기내 반입 금지', '골프채 · 칼·가위류 · 100ml 초과 액체'],
+    ['기내 반입 필수', '보조배터리·배터리(거리측정기 포함) · 여권 · 필요 상비약 · 귀중품 · 도착 직후 갈아입을 반팔'],
+    ['겨울 외투', '별도 보관을 요청하거나, 가벼운 옷 권장'] ] },
+  { k:'ban', e:'🚭', t:'반입 금지·주의 (태국)', it:[
+    ['전자담배', '전자담배(액상 포함): 태국에서 반입·사용 금지'] ] },
+];
+(function(){
+  const scrim = $('packScrim'), card = $('packCard'); if(!scrim || !card) return;
+  const list = $('pkList'), sum = $('packSum'), sub = $('pkSub'), closeBtn = $('pkClose');
+  store.pack = store.pack || {};   // { "<분류>:<항목>": true }
+  const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const key = (g, it) => g.k + ':' + it[0].trim();
+  const total = PACK.reduce((a, g) => a + g.it.length, 0);
+  const cnt = g => g.it.filter(it => store.pack[key(g, it)]).length;
+  const done = () => PACK.reduce((a, g) => a + cnt(g), 0);
+  function paintSummary(){
+    const d = done();
+    sum.textContent = d >= total ? `${total}개 모두 확인했어요 ✅` : `${d}/${total} 확인 · 눌러서 체크`;
+    sub.textContent = d >= total ? '준비 끝! 즐거운 여행 되세요 ✅' : `${d}/${total} 확인 · 항목을 누르면 취소선이 그어져요(이 폰에 저장)`;
+    card.setAttribute('aria-label', `준비물 열기: ${d}/${total} 확인`);
+  }
+  function paintCounts(){
+    list.querySelectorAll('.pk-g').forEach((li, i) => {
+      const g = PACK[i], c = cnt(g), n = li.querySelector('.pk-n');
+      n.textContent = `${c}/${g.it.length}`; n.classList.toggle('full', c === g.it.length);
+    });
+  }
+  function paint(){
+    const first = PACK.findIndex(g => cnt(g) < g.it.length);
+    list.innerHTML = PACK.map((g, i) => {
+      const open = i === (first < 0 ? 0 : first);
+      return `<li class="pk-g"><button class="pk-gh" type="button" aria-expanded="${open}" aria-controls="pkG${i}"><span class="pk-ge" aria-hidden="true">${g.e}</span><span>${esc(g.t)}</span>${g.tag ? `<span class="pk-tag">${esc(g.tag)}</span>` : ''}<span class="pk-n">${cnt(g)}/${g.it.length}</span><span class="pk-chev" aria-hidden="true">▾</span></button>` +
+        `<div id="pkG${i}"${open ? '' : ' hidden'}>${g.it.map((it, j) => `<button class="pk-it" type="button" role="checkbox" aria-checked="${!!store.pack[key(g, it)]}" data-g="${i}" data-i="${j}"><span class="pk-box" aria-hidden="true"></span><span class="pk-tx"><b class="pk-t">${esc(it[0].trim())}</b><span class="pk-d">${esc(it[1])}</span>${it[2] ? `<span class="pk-d">${esc(it[2])}</span>` : ''}</span></button>`).join('')}</div></li>`;
+    }).join('');
+    paintSummary();
+  }
+  list.addEventListener('click', e => {
+    const gh = e.target.closest('.pk-gh');
+    if(gh){ const open = gh.getAttribute('aria-expanded') !== 'true'; gh.setAttribute('aria-expanded', open); $(gh.getAttribute('aria-controls')).hidden = !open; haptic('tap'); return; }
+    const b = e.target.closest('.pk-it'); if(!b) return;
+    const g = PACK[+b.dataset.g], it = g.it[+b.dataset.i], k = key(g, it);
+    if(store.pack[k]) delete store.pack[k]; else store.pack[k] = true;
+    saveStore(); b.setAttribute('aria-checked', !!store.pack[k]);
+    paintCounts(); paintSummary(); haptic(store.pack[k] ? 'ok' : 'tap');
+    if(store.pack[k] && cnt(g) === g.it.length && typeof window.__toast === 'function') window.__toast('🎒', `${g.t.replace(/ \(.*$/, '')} 준비 끝!`, 1800);
+  });
+  let prevFocus = null;
+  function open(){
+    prevFocus = document.activeElement; paint();
+    scrim.hidden = false; document.documentElement.style.overflow = 'hidden';
+    void scrim.offsetHeight; scrim.classList.add('on');
+    const f = list.querySelector('.pk-gh'); if(f) try{ f.focus({preventScroll:true}); }catch(err){}
+  }
+  function close(silent){
+    if(scrim.hidden) return;
+    scrim.classList.remove('on'); document.documentElement.style.overflow = '';
+    setTimeout(() => { scrim.hidden = true; }, 340);
+    if(!silent) try{ prevFocus && prevFocus.focus && prevFocus.focus(); }catch(err){}
+    haptic('tap');
+  }
+  window.__openPack = open;
+  window.__packInfo = () => ({ done: done(), total });
+  card.addEventListener('click', () => { haptic('tap'); open(); });
+  closeBtn.addEventListener('click', () => close());
+  scrim.addEventListener('click', e => { if(e.target === scrim) close(); });
+  onKey(e => { if(e.key === 'Escape' && !scrim.hidden) close(); });
+  scrim.addEventListener('keydown', e => {
+    if(e.key !== 'Tab') return;
+    const f = [...scrim.querySelectorAll('.pk-gh, .pk-it, #pkClose')].filter(x => x.offsetParent !== null);
+    const cur = f.indexOf(document.activeElement), n = f.length;
+    if(cur === -1 || (!e.shiftKey && cur === n - 1) || (e.shiftKey && cur === 0)){ e.preventDefault(); f[e.shiftKey ? n - 1 : 0].focus(); }
+  });
+  paintSummary();
 })();
 
 // ── 놀이터 메뉴: 이야기 카드 · 역사·공부 · 나침반 · 태국어 · 라운드 기록장 · 힐링 사운드 ──
@@ -3192,12 +3245,6 @@ function __initFunElements(){
                     cx:r.left + r.width/2, cy:r.top, n:18, spread:80, petals:true });
       }
     });
-  })();
-
-  // ── Y. "다음 일정" ✈️ 탭 → 비행기 이륙 ──
-  (function(){
-    const e = $('ncE'); if(!e) return;
-    e.addEventListener('click', ev=>{ ev.stopPropagation(); flyPlane(); haptic('tap'); });
   })();
 
   // ── Z. 스크롤 많이 내리면 "맨 위로" 버튼 ──
