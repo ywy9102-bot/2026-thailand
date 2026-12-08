@@ -2351,15 +2351,16 @@ header.hero.hero-off .hx-cline line{animation-play-state:paused}
 
 .cost-hero .bg-later{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13px;line-height:1.55}
 
-/* 준비물 카드(첫 화면) — 코랄·붉은 노을색 + 은은하게 빛나는 금빛 테두리 */
-.pack-card{position:relative;min-height:72px;gap:12px;padding:13px 14px;border:1.5px solid #FFD98A;border-radius:14px;
-  background:linear-gradient(135deg,#C2410C 0%,#A93226 100%);color:#fff;
-  box-shadow:0 0 0 1px rgba(255,217,138,.35),0 0 14px 1px rgba(255,170,90,.4),0 6px 16px rgba(0,0,0,.3)}
+/* 준비물 카드(첫 화면) — 크리스마스 빛: 크랜베리 → 솔잎 초록, 눈송이 점, 금빛으로 은은하게 빛나는 테두리 */
+.pack-card{--pack-bg:radial-gradient(circle at 5% 18%,rgba(255,255,255,.55) 0 1.6px,transparent 2.2px),radial-gradient(circle at 12% 82%,rgba(255,255,255,.45) 0 1.3px,transparent 1.9px),radial-gradient(circle at 96% 16%,rgba(255,255,255,.55) 0 1.5px,transparent 2.1px),radial-gradient(circle at 90% 84%,rgba(255,255,255,.45) 0 1.4px,transparent 2px),radial-gradient(circle at 73% 12%,rgba(255,255,255,.4) 0 1.2px,transparent 1.8px),linear-gradient(135deg,#8E1B30 0%,#5E1C2C 48%,#1F5A3D 100%);
+  position:relative;min-height:72px;gap:12px;padding:13px 14px;border:1.5px solid #F2C96B;border-radius:14px;
+  background:var(--pack-bg);color:#fff;
+  box-shadow:0 0 0 1px rgba(242,201,107,.35),0 0 14px 1px rgba(242,201,107,.4),0 6px 16px rgba(0,0,0,.3)}
 .pack-card::after{content:"";position:absolute;inset:-2px;border-radius:16px;pointer-events:none;
-  box-shadow:0 0 22px 3px rgba(255,190,110,.6);opacity:.15;animation:packGlow 5s ease-in-out infinite}
+  box-shadow:0 0 22px 3px rgba(242,201,107,.55);opacity:.15;animation:packGlow 5s ease-in-out infinite}
 @keyframes packGlow{0%,100%{opacity:.15}50%{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.pack-card::after{animation:none;opacity:.5}}
-.pack-card:hover{background:linear-gradient(135deg,#C2410C 0%,#A93226 100%);border-color:#FFE7B0}
+.pack-card:hover{background:var(--pack-bg);border-color:#FFE29A}
 .pack-card .pc-txt b{color:#fff}
 .pack-card .pc-txt span{color:#FFF1D6}
 .pack-card .pc-go{color:#fff}

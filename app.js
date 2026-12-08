@@ -952,66 +952,6 @@ window.__ensureRain = (function(){
   $('updMini').textContent = `${date} ${d.getHours()}시 최종`;
 })();
 
-// 오늘/다음 일정 프리뷰 카드
-(function(){
-  const stripTag = s => (s||'').replace(/<[^>]*>/g,'');
-  const mkDate = (mon,day,year) => new Date(`${year}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}T00:00:00+07:00`);
-  const all = [
-    ...ITIN_A.map(x=>({...x, mon:12, yr:2026})),
-    ...ITIN_B.map(x=>({...x, mon:12, yr:2026})),
-    ...ITIN_C.map(x=>({...x, mon:1, yr:2027})),
-  ].map(x=>({...x, date:mkDate(x.mon,+x.d,x.yr)}));
-  // "오늘"은 태국(UTC+7) 날짜 기준: 일정 날짜와 같은 방식으로 비교해요(예전엔 UTC 날짜라 낮 시간에 다음 날 일정이 "오늘"로 나왔어요)
-  const now = new Date(), todayKey = new Date(Date.now() + 7 * 36e5).toISOString().slice(0,10);
-  const keyOf = x => `${x.yr}-${String(x.mon).padStart(2,'0')}-${String(x.d).padStart(2,'0')}`;
-  let match = all.find(x=>keyOf(x)===todayKey);
-  let tag = match ? '📍 오늘 일정' : null;
-  if(!match){ match = all.find(x=>x.date>now); tag = match ? '다음 일정' : null; }
-  const card = $('nextCard');
-  if(match){
-    $('ncTag').textContent = tag;
-    $('ncE').textContent = match.e||'📌';
-    $('ncT').textContent = `${match.mon}/${match.d}(${match.w}) ${stripTag(match.t)}`;
-    card.style.display='flex';
-    const isTodayMatch = tag && tag.indexOf('오늘') > -1;
-    card.addEventListener('click', ()=>{
-      haptic('tap'); go($('tb-itin'));
-      if(isTodayMatch) setTimeout(()=>{ const td=document.querySelector('#itin .day.today');
-        if(td) td.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }, 420);
-    });
-  } else {
-    $('ncTag').textContent='🎉';
-    $('ncE').textContent='';
-    $('ncT').textContent='여행 완료! 다들 수고하셨습니다';
-    card.style.display='flex';
-    card.style.cursor='default';
-  }
-})();
-
-// 출발 전 준비물 프리뷰 카드 — 출발 전까지만 노출 (여행 중엔 확인용이라 숨김), D-day에 맞는 다음 준비물 안내
-(function(){
-  const card = $('prepCard'); if(!card) return;
-  const now = new Date(), dep = tripDate('depart');
-  if(now >= dep) return;  // 출발 후에는 표시하지 않음
-  const grp = TODO.find(g=>g.g==='🧳 출발 준비'); if(!grp) return;
-  const daysLeft = Math.ceil((dep - now)/864e5);
-  const parsed = grp.items.map(s=>{ const m=s.match(/^D-(\d+)\s*—\s*(.+)$/); return m?{s, d:+m[1], txt:m[2]}:null; }).filter(Boolean);
-  const unchecked = parsed.filter(x=>!store.done[x.s]);
-  if(!unchecked.length){
-    $('pcTag').textContent='🎒 출발 준비';
-    $('pcT').textContent='다 챙겼어요! 이제 설레는 일만 남았어요';
-    card.style.display='flex'; card.style.cursor='default';
-    return;
-  }
-  const due = unchecked.filter(x=>daysLeft<=x.d).sort((a,b)=>a.d-b.d);
-  const upcoming = unchecked.filter(x=>daysLeft>x.d).sort((a,b)=>b.d-a.d);
-  const pick = due[0] || upcoming[0];
-  $('pcTag').textContent = due[0] ? `🎒 D-${pick.d} 준비` : `🎒 D-${pick.d}까지`;
-  $('pcT').textContent = pick.txt;
-  card.style.display='flex';
-  card.addEventListener('click', ()=>{ haptic('tap'); go($('tb-todo')); });
-})();
-
 // golf cards
 function golfCard(g){
   // 파타야 라운드는 왕복밴으로 이동 → 골프장 주소보다 탑승 숙소(홀리데이인·통부라) 주소가 실용적
@@ -1859,7 +1799,7 @@ try{ $('appVer').textContent = APP_VER; }catch(e){}
   };
   if(getShownCount() >= WN_MAX_SHOWS) return;   // 이미 이 버전을 충분히 봤음
   const WHATS_NEW=[
-    ['🎒','첫 화면에 "준비물" 카드 — 출발 전 체크리스트','첫 화면의 붉은 빛 "준비물" 카드를 누르면 서류·골프 장비·복장·세면도구·상비약·전자기기·공항 수하물까지 31개 항목이 분류별로 열려요. 항목을 누르면 글자에 취소선이 그어지며 확인 처리되고, 확인한 내용은 이 폰에 저장돼요'],
+    ['🎒','첫 화면에 "준비물" 카드 — 출발 전 체크리스트','첫 화면 맨 위의 크리스마스 빛 "준비물" 카드를 누르면 서류·골프 장비·복장·세면도구·상비약·전자기기·공항 수하물까지 31개 항목이 분류별로 열려요. 첫 화면의 "다음 일정"·"D-14 준비" 카드는 없앴어요. 항목을 누르면 글자에 취소선이 그어지며 확인 처리되고, 확인한 내용은 이 폰에 저장돼요'],
     ['✈️','12/18 가족1 도착 항공편명 변경 — OZ741 → KE667','12/18(금) 인천 18:05 출발 → 방콕 수완나품 22:00 도착 편명이 OZ741에서 KE667로 바뀌었어요. 출발·도착 시각은 그대로예요. 공항 픽업 밴 미팅 시각도 예약확정서 기준 22:00으로 바뀌었어요. 일정·공항 픽업 안내·첫 화면 비행기 카드에 반영했어요'],
     ['💆','12/17·12/18 골프 후 스파 예약 — 렛츠 릴렉스 북파타야','두 날 모두 라운드를 마친 뒤 17:00에 렛츠 릴렉스 스파 북파타야에서 마사지를 받아요. 12/17은 드림 패키지(90분) 3명 + 골퍼스 헤븐(135분) 1명, 12/18은 드림 패키지 2명 + 골퍼스 헤븐 2명이에요. 라운드 후엔 골프밴이 통부라에 짐만 내려주고 홀리데이인까지 가서, 스파는 걸어서 가요. 일정 탭의 그날 카드에서 확인하세요'],
     ['⛳','12/19(토) 골프 1라운드 추가 — 피닉스 골드','12/19 오후에 피닉스 골드(Phoenix Gold) 라운드가 하나 늘었어요. 윤성욱·정영삼·김태기 3명, 12:08 티오프(18홀)로 확정됐고 예약번호는 #200917306이에요. 이날 왕복밴(#200917785)도 확정돼서 10:00 홀리데이인 파타야에서 출발해요 — 자세한 경로는 골프 카드에서 확인하세요'],
@@ -3305,12 +3245,6 @@ function __initFunElements(){
                     cx:r.left + r.width/2, cy:r.top, n:18, spread:80, petals:true });
       }
     });
-  })();
-
-  // ── Y. "다음 일정" ✈️ 탭 → 비행기 이륙 ──
-  (function(){
-    const e = $('ncE'); if(!e) return;
-    e.addEventListener('click', ev=>{ ev.stopPropagation(); flyPlane(); haptic('tap'); });
   })();
 
   // ── Z. 스크롤 많이 내리면 "맨 위로" 버튼 ──
