@@ -652,7 +652,7 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
     // 4-2) 읽어보는 카드: 홈 제목은 처음부터 보이고, 열면 오늘의 추천 4장
     {
       const { ctx, page } = await open(browser, base, 390, 844);
-      ok('홈 놀이터 카드: "오늘의 이야기 · 제목"이 보임', /^오늘의 이야기 · .{2,}/.test(await page.evaluate(() => (document.querySelector('#playCard .pc-txt span') || {}).textContent || '')));
+      ok('홈 놀이터 카드: 한 줄 "오늘 이야기 · 태국 정보 등"이 보이고, 오늘의 이야기 제목은 안내 문구에 담김', await page.evaluate(() => (document.querySelector('#playCard .pc-txt span') || {}).textContent === '오늘 이야기 · 태국 정보 등' && /오늘의 이야기 .{2,}/.test(document.getElementById('playCard').getAttribute('aria-label') || '')));
       await page.evaluate(() => window.__openStory()); await page.waitForSelector('#storyScrim.on', { timeout: 6000 }); await page.waitForTimeout(500);
       ok('읽어보는 카드: 오늘의 추천이 4장', (await page.evaluate(() => window.__storyInfo().n)) === 4, await page.evaluate(() => window.__storyInfo()));
       await ctx.close();

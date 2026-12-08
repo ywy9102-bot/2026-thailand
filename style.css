@@ -2383,3 +2383,14 @@ header.hero.hero-off .hx-cline line{animation-play-state:paused}
 .pk-d{font-size:13.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
 .pk-it[aria-checked=true] .pk-t,.pk-it[aria-checked=true] .pk-d{text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink3)}
 
+
+/* 좁은 폰(360px 이하): 첫 화면 카드 3장의 글자를 한 줄로 */
+@media (max-width:360px){
+  .pack-card,.play-card,.map-hero{gap:9px;padding-left:11px;padding-right:11px}
+  .pc-ico{font-size:1.7rem}
+  .mh-ico{width:38px;height:38px;font-size:1.2rem}
+  .pc-txt b,.mh-txt b{font-size:.9375rem}
+  .pc-txt span,.mh-txt span{font-size:13px}
+  .pc-go,.mh-go{font-size:13px}
+  .pc-txt span,.mh-txt span,.pc-txt b,.mh-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

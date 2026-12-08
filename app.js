@@ -2082,7 +2082,7 @@ const FOODS = [
   const TITLES = ["방콕의 진짜 이름은 엄청 길어요", "에메랄드 불상은 옷을 갈아입어요", "왓 포의 와불은 길이 46m", "왓 아룬은 \"새벽\"이라는 뜻", "푸팟퐁 커리를 유명하게 만든 집", "망고 찰밥은 코코넛 밀크의 맛", "똠얌꿍은 허브의 맛", "팟타이는 나라가 키운 국민 음식", "인사는 두 손을 모아서", "머리는 높게, 발은 낮게", "왕실에 대한 존중", "툭툭 이름은 엔진 소리에서", "코끼리는 태국의 상징", "파타야는 어촌이었어요", "골프 천국 태국", "12월은 여행하기 좋은 계절", "새해 카운트다운은 강변과 쇼핑가에서", "편의점이 정말 많아요", "짜오프라야 강이 방콕의 길", "꽃시장은 밤에도 열려요", "마사지는 태국의 일상", "태국은 불교의 나라", "싱하 맥주의 사자", "쏨땀은 매운 파파야 샐러드", "맵기를 말로 조절하는 법", "무삥은 길거리 돼지고기 꼬치", "주황색 아이스 밀크티", "로티는 인도 이민자의 영향", "닭밥 하나로 줄 서는 집", "메뉴판의 \"++\"는 세금·봉사료", "팁은 의무가 아니에요", "방콕은 지상철·지하철이 편해요", "택시는 앱으로 부르면 편해요", "쇼핑몰은 정말 시원해요", "햇빛이 강해요", "전기와 시차 상식", "태국 달력은 불기", "하루에 두 번 국가가 나와요", "숟가락으로 먹는 태국 식사", "마이뺀라이는 \"괜찮아요\"", "고맙다는 말은 \"컵쿤\"", "주소 읽는 법: 쏘이와 타논", "마하나콘은 픽셀 건물", "짐 톰슨은 실크로 유명한 사람", "에라완 사당은 소원의 장소", "아유타야는 옛 수도", "차 거울에 걸린 꽃 화환", "벽에서 우는 도마뱀", "12월 말 쇼핑몰은 축제 분위기", "방콕 골프일은 새벽 출발", "파타야 골프장들"];
   const dayNo = () => { const k = new Date(Date.now() + 9 * 36e5); return Math.floor(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 864e5); };
   // 홈 화면 놀이터 카드에 "오늘의 이야기" 제목을 보여줘요(날짜가 바뀌면 다른 이야기)
-  function homeLine(){ const t = TITLES[dayNo() % TITLES.length], el = document.querySelector('#playCard .pc-txt span'); if(el && t) el.textContent = '오늘의 이야기 · ' + t; }
+  function homeLine(){ const t = TITLES[dayNo() % TITLES.length], el = document.querySelector('#playCard .pc-txt span'); if(el) el.textContent = '오늘 이야기 · 태국 정보 등'; const c = $('playCard'); if(c && t) c.setAttribute('aria-label', '놀이터 열기: 오늘의 이야기 ' + t + ', 태국 정보, 태국어, 라운드 기록장, 힐링 사운드'); }
   homeLine(); setInterval(homeLine, 36e5);
   const lf = () => { if(typeof window.__toast === 'function') window.__toast('📡','기능을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요', 2600); };
   const stub = (...a) => window.__loadChunk('foodmap').catch(() => {}).then(() => window.__loadChunk('story')).then(() => { if(window.__openStory === stub) throw new Error('chunk story'); window.__openStory(...a); }).catch(lf);
@@ -2383,7 +2383,7 @@ const PACK = [
   const done = () => PACK.reduce((a, g) => a + cnt(g), 0);
   function paintSummary(){
     const d = done();
-    sum.textContent = d >= total ? `${total}개 모두 확인했어요 ✅` : `${d}/${total} 확인 · 눌러서 하나씩 체크해요`;
+    sum.textContent = d >= total ? `${total}개 모두 확인했어요 ✅` : `${d}/${total} 확인 · 눌러서 체크`;
     sub.textContent = d >= total ? '준비 끝! 즐거운 여행 되세요 ✅' : `${d}/${total} 확인 · 항목을 누르면 취소선이 그어져요(이 폰에 저장)`;
     card.setAttribute('aria-label', `준비물 열기: ${d}/${total} 확인`);
   }
