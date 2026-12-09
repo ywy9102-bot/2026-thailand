@@ -306,6 +306,7 @@ const ITIN_A=[
   rec:'도착 · 통부라(나 좀티엔) 근처 저녁',
   recd:[
    ['참고','수완나품 → 파타야 ~16시 도착·체크인 → 첫날은 숙소 근처에서 가볍게. 통부라는 나 좀티엔(좀티엔 남쪽) 위치'],
+   ['참고','Big C 마트에서 맥주, 싱하 탄산수, 샴푸, 린스, 바디워시, 생수, 안주 등 구입, 형님들은 잔돈 바꾸기'],
    ['단골','윤우열 파타야 단골 — <a href="https://maps.app.goo.gl/xYRwmGCkng3GM44i8" target="_blank" rel="noopener">좀티엔 야시장 ↗</a> (해변 야시장, 17시~, 러시아·한식·타이·멕시칸 등 먹거리 다양·가성비) · <a href="https://maps.app.goo.gl/YvzrqPEMXuBsqgvt6" target="_blank" rel="noopener">파타야 푸드코트 ↗</a> (세컨로드, 로컬 타이·저렴, 늦게까지)'],
    ['Plan A','림파 라팡(Rimpa Lapin) — 나 좀티엔 절벽·일몰 뷰 타이 레스토랑, 통부라 차 5~10분. 일몰(18시경) 예약 권장. <a href="https://maps.google.com/?q=Rimpa+Lapin+Restaurant+Pattaya" target="_blank" rel="noopener">지도 ↗</a>'],
    ['Plan B','좀티엔 비치로드 해산물 — 낭누안(Nang Nual) 등, 로컬 분위기. 차 10~15분'],
