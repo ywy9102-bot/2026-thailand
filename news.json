@@ -1,7 +1,14 @@
 {
- "updated": "2026-12-08T07:50:48+00:00",
- "date": "2026-12-08",
+ "updated": "2026-12-09T07:01:33+00:00",
+ "date": "2026-12-09",
  "items": [
+  {
+   "cat": "fx",
+   "title": "방콕, 2억 바트 투자로 겨울 왕국 변신",
+   "src": "스페셜타임스",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE82TlhWVTJmT0NqZk9CV1ZmZ3Q4TWtQSi11MkJETmRlakpvZDNYeF9ZRGNKeXhjTWs1SDVfNW12UHJ2Qno0al9sQ3JCc0VSOS1TQ1hLc0dYSThFaU9qbWdSTE0wSXRwMndpcDFPVDRMeGdiczQ?oc=5",
+   "ts": "2026-12-09T06:47:19+00:00"
+  },
   {
    "cat": "weather",
    "title": "세계 주요 도시 곳곳 비와 눈…방콕은 36도까지 올라 : 날씨",
@@ -17,11 +24,18 @@
    "ts": "2026-12-07T12:51:00+00:00"
   },
   {
-   "cat": "travel",
-   "title": "K-UAM, 방콕 ICAO 무대서 기술 생태계 공개… 항공안전기술원 주도 공동관에 13개 기관 집결",
-   "src": "한국데이터경제신문",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FLW1acFVMZm4tSEt6Y1RmZGlGOUE4d0paMUNkZTBkb3V3d2EwYWc3Y005Wm9lUzNHZHVzSWZMZ25XdnIzUG1CUmVqeXdXN000Z0NNUU5tWnFEeFV1RjI0QTRJaHVTUU4wc3V0ckZvX0_SAXRBVV95cUxPaU5Vcm5jZEQzRG9ZOXBzMEdSdWJkT0VIOFB0NmQ2eTB5NjNQOWV2TGpadzZYOEhxTjhNanBxdW5iazNicFRtZllyNl94bEt5SEpWTHE3WEFJUEk1ekFHdy1zRnZUalFUSThLdVdWZWFLQ3lKNQ?oc=5",
-   "ts": "2026-12-06T20:04:00+00:00"
+   "cat": "safety",
+   "title": "[KHARN칸] 휴마스터, 외교부 ‘팀코리아 ON’ 태국 진출 우수사례 소개",
+   "src": "냉난방공조 신재생 녹색건축 전문저널",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0WEVfMDRkLVRQa284VmJyUmI5VnVBVG5OQndCR25mcVVEMlB1OExlU29xcjJhUEVrLXItbWZWbGNBM1lMclZ1dHZvdEVfWnZ3dkx4c29B?oc=5",
+   "ts": "2026-12-08T03:31:45+00:00"
+  },
+  {
+   "cat": "econ",
+   "title": "[2026풀뿌리자치대상in방콕] 산업경제발전부문 대상 | 남진현 황산장례문화원 대표",
+   "src": "nmn.ff.or.kr",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1lZ0d0ZkxzOUFTbjdIaml5Vk1lOU1qVm9pVkpMV0ZkLUNfenRITUdxQzg2RXlZTkZSS0pEUWxFVnNyb1BsYXY1NktPUTdKbVhDSFVZSlVBX01xbzJFM2c?oc=5",
+   "ts": "2026-12-08T06:24:08+00:00"
   }
  ]
 }
