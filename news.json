@@ -1,13 +1,27 @@
 {
- "updated": "2026-12-09T07:01:33+00:00",
- "date": "2026-12-09",
+ "updated": "2026-12-10T10:42:20+00:00",
+ "date": "2026-12-10",
  "items": [
   {
+   "cat": "golf",
+   "title": "골프만 치는 여행은 끝났다… NH상조, 태국 방콕서 ‘무제한 라운드·갈라 콘서트’ 결합 대회 개최",
+   "src": "청주일보",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ydFVsekdfT3dVdTJBOExRRGM4NF9tTVlyQzJJcDZfdHU4S3N0OGxFS1pWa0xLNW9vTkNuSHR0VE9WaUNuUGFTdzdDdUJEcFh2Y2lFVFoyd2s1NWpNOXJWY0dBRmJ3OGNFZWVR?oc=5",
+   "ts": "2026-12-10T03:48:41+00:00"
+  },
+  {
+   "cat": "econ",
+   "title": "오세훈 서울시장, 방콕서 도시외교 보폭 넓혀…야간경제·관광 협력 강화",
+   "src": "경인방송 뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBuYVJ4VlpUbUJ3YUo1MEN0TDZTQWdtSWQxeG84R1c3enpsRzUzWVFzcjBPRW1Ta2Z1RE5VMnlGUzFrdmRLNnhCb1gwcUJnaFF3R0ZaNzFSQmRZM3ZGZS1QbXROc1HSAWhBVV95cUxPZlY0TG5pQ3U1Zk1obDBIM2VEMm4wZkF4b1U2aGI0dkFCRUJiMHNYY25FNVRsUjBNTEpwUWhmU09YaDI1ZXBmWU1MSDRGQkNlV1BaUHZ0TTZQWEc5aFVtMHBoZGcyRi1KQg?oc=5",
+   "ts": "2026-12-10T07:08:17+00:00"
+  },
+  {
    "cat": "fx",
-   "title": "방콕, 2억 바트 투자로 겨울 왕국 변신",
-   "src": "스페셜타임스",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE82TlhWVTJmT0NqZk9CV1ZmZ3Q4TWtQSi11MkJETmRlakpvZDNYeF9ZRGNKeXhjTWs1SDVfNW12UHJ2Qno0al9sQ3JCc0VSOS1TQ1hLc0dYSThFaU9qbWdSTE0wSXRwMndpcDFPVDRMeGdiczQ?oc=5",
-   "ts": "2026-12-09T06:47:19+00:00"
+   "title": "방콕에서 새해를 두 번 맞는다…2027 카운트다운, 2억 바트 규모 겨울 축제",
+   "src": "여행레저신문",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeklWWVBzZmxZSVhVUmxPQ1dQa01lODlqYjk4Wm5fSXY2TFU0eEttdlhONXNOaHVpVEFxT19OMUpqV1J2NlBfd0NmajE4OVdYWG9wcXpwRllJbkdPX1l2VmhqamdwVTVrME1EcGYzbi1Ec25VekRob2M2SFBwRE4wN2gteVA3b2s?oc=5",
+   "ts": "2026-12-09T07:17:33+00:00"
   },
   {
    "cat": "weather",
@@ -17,25 +31,11 @@
    "ts": "2026-12-08T00:09:13+00:00"
   },
   {
-   "cat": "travel",
-   "title": "썬푸꾸옥항공, 다낭발 서울 방콕 첫 국제선 취항",
-   "src": "위드레저",
-   "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPdkJqeUpTQmVkbjFxMDZCMUw1LVBXUjZWcnZkR3E2TlFYbVFHSkFtTU42ajZjR0l1V00tQ3I0cFpBUHpucDRFQk9uRXhDZXZaaXZaaDNsVVh0d1lDbEIyTThGMjBkamlKQy1LUlRISzd4d1lnUGg0X3hCbVhwMENSTXpZWDlhdWJWblNxSmxZUFpYdGQyMVQ0d1FGanF0TU9neVZFOXRiMjgtSlNvelJ6VktJY0dqX0VEYTcxdG1PakQ1czhtMzZnWnZTeWMxMXFyZkVmTG40Zk1xRlNSMFJka0xnLUc1cEpZLVNId3BUdW56eElFQlVJNzliZ2ZuWnc2TjRxQjVKMmtpOW5MMzZYdExwTnJ2WEpzbEkxZzFlWXZ6LXAwM2tLaU5mNmVZVks1UGNGOXY1T0NPOVBSYzdZ?oc=5",
-   "ts": "2026-12-07T12:51:00+00:00"
-  },
-  {
    "cat": "safety",
    "title": "[KHARN칸] 휴마스터, 외교부 ‘팀코리아 ON’ 태국 진출 우수사례 소개",
    "src": "냉난방공조 신재생 녹색건축 전문저널",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0WEVfMDRkLVRQa284VmJyUmI5VnVBVG5OQndCR25mcVVEMlB1OExlU29xcjJhUEVrLXItbWZWbGNBM1lMclZ1dHZvdEVfWnZ3dkx4c29B?oc=5",
    "ts": "2026-12-08T03:31:45+00:00"
-  },
-  {
-   "cat": "econ",
-   "title": "[2026풀뿌리자치대상in방콕] 산업경제발전부문 대상 | 남진현 황산장례문화원 대표",
-   "src": "nmn.ff.or.kr",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1lZ0d0ZkxzOUFTbjdIaml5Vk1lOU1qVm9pVkpMV0ZkLUNfenRITUdxQzg2RXlZTkZSS0pEUWxFVnNyb1BsYXY1NktPUTdKbVhDSFVZSlVBX01xbzJFM2c?oc=5",
-   "ts": "2026-12-08T06:24:08+00:00"
   }
  ]
 }
