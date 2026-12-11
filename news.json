@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T10:42:20+00:00",
- "date": "2026-12-10",
+ "updated": "2026-12-11T11:43:43+00:00",
+ "date": "2026-12-11",
  "items": [
   {
    "cat": "golf",
@@ -10,11 +10,18 @@
    "ts": "2026-12-10T03:48:41+00:00"
   },
   {
+   "cat": "weather",
+   "title": "모스크바 영하 9도·방콕 35도…극과 극 세계 날씨",
+   "src": "재경일보",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9HMmtodVowWjJJb19OajBFTVRLTTBiT19vaVR0Z3VSWjNTSXpZOFI2eTU1d3BKQTdfU2k5NkFqUjFrQzlRNC1udzdNMA?oc=5",
+   "ts": "2026-12-11T00:17:02+00:00"
+  },
+  {
    "cat": "econ",
-   "title": "오세훈 서울시장, 방콕서 도시외교 보폭 넓혀…야간경제·관광 협력 강화",
-   "src": "경인방송 뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBuYVJ4VlpUbUJ3YUo1MEN0TDZTQWdtSWQxeG84R1c3enpsRzUzWVFzcjBPRW1Ta2Z1RE5VMnlGUzFrdmRLNnhCb1gwcUJnaFF3R0ZaNzFSQmRZM3ZGZS1QbXROc1HSAWhBVV95cUxPZlY0TG5pQ3U1Zk1obDBIM2VEMm4wZkF4b1U2aGI0dkFCRUJiMHNYY25FNVRsUjBNTEpwUWhmU09YaDI1ZXBmWU1MSDRGQkNlV1BaUHZ0TTZQWEc5aFVtMHBoZGcyRi1KQg?oc=5",
-   "ts": "2026-12-10T07:08:17+00:00"
+   "title": "오세훈 시장, 출장중 9일 찻찻 싯티판 방콕시장과 면담… 교통·보행안전·야간경제·문화관광 협력 논의",
+   "src": "디스커버리뉴스(DISCOVERYNEWS)",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBTEZNUDViYnZobVotNnRxUU43NTJyRzFOUjNmVnVtRk1tVHp2V1hFalBzN1NqTVM4Q0VrQlQ0eDRTYnptaUcwSjBTbXdieDE0ZENLRnhJTDNISWhBZjktOEdEYW1qVUE2OHVnLWZmQW1YUQ?oc=5",
+   "ts": "2026-12-11T09:49:56+00:00"
   },
   {
    "cat": "fx",
@@ -22,13 +29,6 @@
    "src": "여행레저신문",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQeklWWVBzZmxZSVhVUmxPQ1dQa01lODlqYjk4Wm5fSXY2TFU0eEttdlhONXNOaHVpVEFxT19OMUpqV1J2NlBfd0NmajE4OVdYWG9wcXpwRllJbkdPX1l2VmhqamdwVTVrME1EcGYzbi1Ec25VekRob2M2SFBwRE4wN2gteVA3b2s?oc=5",
    "ts": "2026-12-09T07:17:33+00:00"
-  },
-  {
-   "cat": "weather",
-   "title": "세계 주요 도시 곳곳 비와 눈…방콕은 36도까지 올라 : 날씨",
-   "src": "재경일보",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1kNWlMeWZLempZNjF3VC1jLThvWUNQZFE4aDF0REk3TDZ0OWl3QzlDOV9abjVRREpCdVZVRVY3enR3c1pEOTdERC1Ucw?oc=5",
-   "ts": "2026-12-08T00:09:13+00:00"
   },
   {
    "cat": "safety",
