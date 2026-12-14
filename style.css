@@ -2394,3 +2394,11 @@ header.hero.hero-off .hx-cline line{animation-play-state:paused}
   .pc-go,.mh-go{font-size:13px}
   .pc-txt span,.mh-txt span,.pc-txt b,.mh-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* 공항 픽업 미팅 안내(일정 카드의 밴 상자 안) */
+.van-meet{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--gold);background:var(--gold-s);border-radius:8px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.van-meet b{display:block;margin-bottom:4px;font-size:14px;color:var(--gold-text)}
+.van-meet ol{margin:0;padding-left:20px}
+.van-meet li{margin:3px 0;word-break:keep-all}
+.van-meet u{text-decoration:none;font-weight:700;border-bottom:1.5px solid var(--gold)}
+
