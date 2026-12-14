@@ -107,6 +107,13 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
       ok('준비물: 콘솔·페이지 오류 없음', errs.length === 0, errs);
       await ctx.close();
     }
+    // 2c) 공항 픽업 3건(12/16·12/18·12/27)에는 공항 미팅 안내가 반드시 들어감
+    {
+      const { ctx, page } = await open(browser, base, 390, 844);
+      const r = await page.evaluate(() => { const m = [...document.querySelectorAll('#itin .van-meet')]; return { n: m.length, ok: m.every(e => /3번과 4번 게이트 사이/.test(e.textContent) && /공항 안쪽/.test(e.textContent) && /Monkey Travel/.test(e.textContent) && /Totobooking/.test(e.textContent) && /081-913-5414/.test(e.textContent) && /095-772-3924/.test(e.textContent)), days: m.map(e => { const d = e.closest('.day'); return d ? (d.querySelector('.dn, .d-n, b, .dt') || d).textContent.trim().slice(0, 12) : '?'; }) }; });
+      ok('공항 픽업 미팅 안내: 픽업 밴 3건 모두에 필수 문구 포함', r.n === 3 && r.ok, r);
+      await ctx.close();
+    }
     // 3) 조각 파일이 막혀도 앱은 살아 있음
     for (const name of ['play', 'story', 'foodmap', 'thai', 'learn']) {
       const { ctx, page, errs } = await open(browser, base, 390, 844, { block: new RegExp(name + '\\.js') });
