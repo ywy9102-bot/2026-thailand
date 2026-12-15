@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-14T10:08:48+00:00",
- "date": "2026-12-14",
+ "updated": "2026-12-15T16:11:01+00:00",
+ "date": "2026-12-16",
  "items": [
+  {
+   "cat": "travel",
+   "title": "아시아뉴스 태국, 외국인 입국세 ‘450바트’ 도입 전격 승인… 관광객 감소 속 ‘수익 다변화’ 승부수",
+   "src": "뉴스케이",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3a0hVa3NIb2lFVGRuaTltUHV6WmdnMG5aUkJoaFFxYjZxRlY4UTE1d1dMNGdfYWY0TEJjYzZwSWFIblhDR25lc3RKem9DVS1SS01aQnd5aGoyUQ?oc=5",
+   "ts": "2026-12-15T14:55:38+00:00"
+  },
+  {
+   "cat": "travel",
+   "title": "내년 태국 가려면 입국세 1만7700원 내야",
+   "src": "아주경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1INEp2aWszQjljQXZKSFowdDU4aWVJV2FrQ3k3NlFKaXpuMUFzZmVHaXlKMTdQS2xlWlpISkM1TS1sTGFvQjd3SWM1TU5mWlZZMjlaam5CQkJsd9IBWEFVX3lxTE1oeVBHeklza24yNlZ2cVBNVDJwSDhpTUNHdVFSWGI0a3JzTVduMDRrZ1RZSk1hZGtrM1ZzdjJyUHBkRWZuZ09IbnJTb3E2UjJrWVRnbzdDdXM?oc=5",
+   "ts": "2026-12-15T08:44:52+00:00"
+  },
   {
    "cat": "breaking",
    "title": "[데일리안 오늘뉴스 종합] 김민석, 조희대 탄핵 여론 입단속, 파타야 콘도서 30대 한국인 女 시신 발견, 고려대 적색 테러, 약수역 돌진 운전자 \"급발진 아닌것 같아\" 등",
@@ -18,24 +32,10 @@
   },
   {
    "cat": "breaking",
-   "title": "태국 파타야 고급 콘도서 한국인 여성 사망…도주 20대 韓남성 붙잡혀",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE56RXhXc21pWE1ReVVwN0NLZ0RuN1RzbVVLYnhtaHNBTHJOdjQzSTZsOFlrUGUxYk9YbmZPUERDYVdtajdrTUdrVVhVMnpuMVVKcG9TQzBhcnhRbk1nOW1QaNIBeEFVX3lxTE9JQ0h0M2lyaERMYl8yTVF2WTY0YlFiVnphbUZUQ3BzSXcwekFHTWNLZU1WeVRzYUlQbHBfenFhNm82MFVHTmRQZmNfanJITG9qWktVSUZNQlJ0NkJRT2xIWTF5eXZXeXZialpSSFQ2Z3htSXdUY0F0SQ?oc=5",
-   "ts": "2026-12-12T14:53:39+00:00"
-  },
-  {
-   "cat": "news",
-   "title": "파타야 콘도서 女시신과 2주 지낸 한국인, 미소지으며 머그샷…무슨 일 있었길래",
-   "src": "문화일보",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MenE4UjFZU0doLXNYVlBJQ09VdnR3WmFDVTNvRmhoOUVjX3haWlJaVUVtc3JQTzlrUGdpV2IwRFlWdXlfVjVXR2lLODVteGV0?oc=5",
-   "ts": "2026-12-14T09:08:27+00:00"
-  },
-  {
-   "cat": "safety",
-   "title": "[KHARN칸] 휴마스터, 외교부 ‘팀코리아 ON’ 태국 진출 우수사례 소개",
-   "src": "냉난방공조 신재생 녹색건축 전문저널",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0WEVfMDRkLVRQa284VmJyUmI5VnVBVG5OQndCR25mcVVEMlB1OExlU29xcjJhUEVrLXItbWZWbGNBM1lMclZ1dHZvdEVfWnZ3dkx4c29B?oc=5",
-   "ts": "2026-12-08T03:31:45+00:00"
+   "title": "‘파타야 여성 사망 사건’ 한국인 남성, 1년 전에도 연인 감금·총기 위협",
+   "src": "일요신문",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE42QnZ3UG9sNDgxZWoyN0REQ2l2dlFOcXZYMlhHTFpyUUluQzI2a25iTFA4MzdiWGRpZnJmTXlsSlhYVEFlNFU2V2dZT0lacFhhcXhtMlc2OG5qTmVScGlKX1lMX0pRUQ?oc=5",
+   "ts": "2026-12-13T05:27:20+00:00"
   }
  ]
 }
