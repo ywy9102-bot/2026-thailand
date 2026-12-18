@@ -1,13 +1,20 @@
 {
- "updated": "2026-12-17T02:43:02+00:00",
- "date": "2026-12-17",
+ "updated": "2026-12-18T01:40:33+00:00",
+ "date": "2026-12-18",
  "items": [
   {
    "cat": "travel",
-   "title": "\"외국인 관광객 줄어드는데\"…태국, 입국세 1만8천원 부과 방침",
-   "src": "연합뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwa2RVWExKZlpYckJydW94Wlh2bnF1bnU0bFpsQldKeElrNTh1U1pBZjZHQnowTzFxSGZ4OFpuQXA1aVl1NkFrYnoyeGdHejNhRnZmeWVKbWZsU0HSAWBBVV95cUxOam9TVk8wd2dxQ0ppaFRNM01GLUJkXzdsaHR3Z1lIYjJxQzFjTGlGTWtucWd0SW8xRzg4QkwweG9WMDFtRkp3OU9obnpGbHJ3N3J0dWwtZVp6bmJfd2NzdWo?oc=5",
-   "ts": "2026-12-17T02:06:10+00:00"
+   "title": "관광객 감소에도 입국세 걷겠다는 태국…외국인에 1만 8000원 부과 추진",
+   "src": "데일리안",
+   "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQNS01R19VNWFYNHJxQmllT0hnckNsQmVNZXpnRHFsbnBuMm1PUGVzYnpwYzNyODgwOXNYMkstM3l1bThpOEgtOXJ4RjN3R2Q4dUJpc3NUZXVjdm01LWxuQmQ4QkZHNG5CYVI1cFEzZThFVXhIZzkzRTZaRks1N0ZHTmI4NGlPMDQyQW4yZmxiYmw5OEQxa2Z4akFGdmhqR2QwZFlFSVQ5T0hqVjRVaGlpN2lPRC1Oa2N2cDBSQ0RGNjFBRlYxMEVzNEdJSlQ0X0FEVlBPSDlEb19TNG5OTmtSdThVMjhSNjdoaXlLVHh0ZHVXdVYzTzNueTZzYXVrckl2Y3Q0R2NmcjhCLXl3c3VIM09FS2JkenVhYTRBNUpIRVV3dWM?oc=5",
+   "ts": "2026-12-17T15:00:00+00:00"
+  },
+  {
+   "cat": "travel",
+   "title": "태국 입국세 결국 확정…여행객 1만8000원 더 낸다",
+   "src": "한국경제",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1feEJHVDZhUl9IaFNtcmtneHU0cHJObWhjeEs3SUtXWThNaF96aUZfM0VuRVNHUHUwU2w3RlM0WTVYVlY5R1Ita1owYkF1YUhSRlZnR3FFc2R4QQ?oc=5",
+   "ts": "2026-12-17T05:52:44+00:00"
   },
   {
    "cat": "golf",
@@ -17,11 +24,11 @@
    "ts": "2026-12-16T02:44:01+00:00"
   },
   {
-   "cat": "travel",
-   "title": "“외국인은 1만8000원 내세요”…관광객 줄어도 입국세 걷는 태국",
-   "src": "매일경제",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9HWHVuM0JaQ3dXVDRaa0tHdnF4bnVLc0JpUVlNRk5BR1NwUnM5am0tVnc1T3IyOHZobVE3OXhjdUJRZ3ZqQ3pHZ3ZURDdWMEl6T3c?oc=5",
-   "ts": "2026-12-17T02:25:11+00:00"
+   "cat": "fx",
+   "title": "태국 내각, 관광료 450바트 초안 승인…항공부터",
+   "src": "팸타임스 FAM Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jbWZLc0hnWmM0VzVRMVZoaF9nUlpiaTNVQnVhTjBOTTRVSXZQNFpMQ084S25iaTFrbnJTTkQzYWxxcGFwUFdFQTFNMGVXQ0xTM0FXWmx3YnhKMnZHMFRhS3VhVDNGMm9PWWdSZHhB?oc=5",
+   "ts": "2026-12-16T08:29:25+00:00"
   },
   {
    "cat": "weather",
@@ -29,13 +36,6 @@
    "src": "MSN",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZDd1dzhDVUhHNG9QUmlqbGFYV3BPcDBleS1zVkpiTG9CZ00taTEyVTFHdFEwVzZhbzlGcG5FaDRGakw4QWF4U1lMb2d0MGxLdkd4ZXc4ZncwdDFySnNMV1RuUjdocFoxdDBNZ0tPVWFXbkZVdFZSOUFfWTJ6Z2hUTDhVUmVCSG5VNlV3?oc=5",
    "ts": "2026-12-15T13:49:01+00:00"
-  },
-  {
-   "cat": "fx",
-   "title": "태국 내각, 관광료 450바트 초안 승인…항공부터",
-   "src": "팸타임스 FAM Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jbWZLc0hnWmM0VzVRMVZoaF9nUlpiaTNVQnVhTjBOTTRVSXZQNFpMQ084S25iaTFrbnJTTkQzYWxxcGFwUFdFQTFNMGVXQ0xTM0FXWmx3YnhKMnZHMFRhS3VhVDNGMm9PWWdSZHhB?oc=5",
-   "ts": "2026-12-16T08:29:25+00:00"
   }
  ]
 }
