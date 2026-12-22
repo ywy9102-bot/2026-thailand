@@ -111,7 +111,7 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
     {
       const { ctx, page } = await open(browser, base, 390, 844);
       const r = await page.evaluate(() => { const m = [...document.querySelectorAll('#itin .van-meet')]; return { n: m.length, ok: m.every(e => /3번과 4번 게이트 사이/.test(e.textContent) && /공항 안쪽/.test(e.textContent) && /Monkey Travel/.test(e.textContent) && /Totobooking/.test(e.textContent) && /081-913-5414/.test(e.textContent) && /095-772-3924/.test(e.textContent)), days: m.map(e => { const d = e.closest('.day'); return d ? (d.querySelector('.dn, .d-n, b, .dt') || d).textContent.trim().slice(0, 12) : '?'; }) }; });
-      ok('공항 픽업 미팅 안내: 픽업 밴 3건 모두에 필수 문구 포함', r.n === 3 && r.ok, r);
+      ok('공항 픽업 미팅 안내: 픽업 밴 2건(12/16·12/27) 모두에 필수 문구 포함', r.n === 2 && r.ok, r);
       await ctx.close();
     }
     // 3) 조각 파일이 막혀도 앱은 살아 있음
@@ -320,8 +320,8 @@ const smallTargets = (page, root) => page.evaluate(root => [...document.querySel
       await o.page.evaluate(() => { window.__wxNow = () => ({ wind: 2 }); window.__heroTick(); });
       ok('바람 구름: 풍속 2km/h면 느려짐(--wf > 1)', await o.page.evaluate(() => parseFloat(document.querySelector('header.hero').style.getPropertyValue('--wf')) > 1));
       await o.ctx.close();
-      o = await mk('2026-12-18T20:00:00+07:00');
-      ok('하늘 위 비행기: KE667 비행 중(12/18 20:00)에 표시', await o.page.evaluate(() => { const e = document.querySelector('.hx-plane'); const c = document.getElementById('flCard'); return !e.hidden && !c.hidden && /KE667/.test(c.textContent) && /^도착까지/.test(document.getElementById('flT').textContent); }));
+      o = await mk('2026-12-27T21:00:00+07:00');
+      ok('하늘 위 비행기: KE667 비행 중(12/27 21:00)에 표시', await o.page.evaluate(() => { const e = document.querySelector('.hx-plane'); const c = document.getElementById('flCard'); return !e.hidden && !c.hidden && /KE667/.test(c.textContent) && /^도착까지/.test(document.getElementById('flT').textContent); }));
       await o.ctx.close();
       o = await mk('2026-12-20T20:00:00+07:00'); ok('하늘 위 비행기: 비행이 없는 시각에는 숨김', await o.page.evaluate(() => document.querySelector('.hx-plane').hidden && document.getElementById('flCard').hidden)); await o.ctx.close();
       o = await mk('2026-12-31T23:59:55+07:00');
