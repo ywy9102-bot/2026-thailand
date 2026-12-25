@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T02:53:04+00:00",
- "date": "2026-12-24",
+ "updated": "2026-12-25T02:43:36+00:00",
+ "date": "2026-12-25",
  "items": [
   {
    "cat": "golf",
@@ -11,31 +11,31 @@
   },
   {
    "cat": "travel",
+   "title": "“입국신고 언제 할까”…대만 7일 전·태국 입국일 포함 3일",
+   "src": "비건뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mU1owc2FId2JqOUNQU25keVdRNkZMRWd2VnZIV1hlUXY2N2k2dE1zYmFzR0p1d0RvbTIyU3V3Vl9tVXVtTlNxQUc3Ty1Rc21FMGl5RU14QldoWV9nSHE3X1JFMTQ5QQ?oc=5",
+   "ts": "2026-12-24T09:50:45+00:00"
+  },
+  {
+   "cat": "weather",
+   "title": "태국, 건기 벼 재배 면적 199만㏊로 축소 전망",
+   "src": "토큰포스트",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9FQnJrVWQzMmNDd1I1bUp3VWNua0F3TUFkU2I3XzlVME10VWxvTUNrcHZaaW9UUWJ3UmliaXJpdnhfcVJFZzhDWlNMbWVFM1o1UFVpWWJOQdIBXEFVX3lxTE9fYTVRVHRqeGFMandLWldyVVM5NjhkVTNZd2tMNU85UVdsY3c5MWdjT2JhZGhDOXh4bnFxb0dmY0g3Z2VrTzNyZURSbTZsTHFpWVB1akYyMFhZYjBP?oc=5",
+   "ts": "2026-12-24T05:08:14+00:00"
+  },
+  {
+   "cat": "travel",
    "title": "중국 해신 마쭈, 탑승권 발급받고 샤먼항공 타고 방콕 도착",
    "src": "씬짜오베트남",
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1heENzbkduckI4X1piZ2FLbDlxekl2V2dydk40UjJQdENhZkxJMGNEMmRVOHVMVzJDZlkwSi1QR0tJMDlrNFZkYg?oc=5",
    "ts": "2026-12-23T01:22:35+00:00"
   },
   {
-   "cat": "econ",
-   "title": "태국, 기준금리 1.0%로 5차례 연속 동결…\"경기회복 지원\"",
-   "src": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJUlRocFVUcmdoR3ozXy1Tc2NVU2RPMTZ3RFhRSEl5ZkpwY3VydVgzNjRZeTFPOXNwY2VTa2xJWGFnc2hDalhYSUk2ajdWdTRKRGpEYXZKd0tZMVVrMnhRM3ZhQkRUOVRPMTZkWkQyaGZHeFhIYm1fMtIBeEFVX3lxTFBJUlRocFVUcmdoR3ozXy1Tc2NVU2RPMTZ3RFhRSEl5ZkpwY3VydVgzNjRZeTFPOXNwY2VTa2xJWGFnc2hDalhYSUk2ajdWdTRKRGpEYXZKd0tZMVVrMnhRM3ZhQkRUOVRPMTZkWkQyaGZHeFhIYm1fMg?oc=5",
-   "ts": "2026-12-23T09:03:23+00:00"
-  },
-  {
-   "cat": "econ",
-   "title": "태국 중앙은행, 2027년 말까지 금리 동결 전망",
-   "src": "IDNFinancials",
-   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNVWhoNnh1R2Q5bjQ5WFIzcTlzY0lKdWVfTDZmMUNtdVNmUGhKQ1AwUjdOZzQtREhrejI5Tl9CeVFvYV9meElVNkxNWnk0M0RPTF9TVkY5SHNJUFJkNmg5b010alR2d3pSTHJZeENtUDcwWGJzVWNrSWNGTFhuWGt0d2QzU0Rhb1JHY0lRd2hBTEo2YmF0a05qSlpVelN0RV85VEx6aUduaW1LSEVVd2V5V2tGMUN6SHdXYjltdkNNUll0RTlXNllwMHAtRnpsY0cxZjlMdWdtUWFzNHBfWVJzei1xQU03dGxhM2UxX2lhTWJnWUlqVWRLcE1fM2k1cXNURnhzVXFaUGxDNzFtc0RwS1VVQ0NhQ0RYSVdRSTJrRkZjbG9l?oc=5",
-   "ts": "2026-12-23T08:20:00+00:00"
-  },
-  {
-   "cat": "fx",
-   "title": "해커, 태국 호텔 서버 공격하고 수백만 바트 몸값 요구",
-   "src": "IDNFinancials",
-   "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxPWUhuYzJZd3VveTg2dEhHVFJuRkI0UlYteUdRMGl5aUl3TVN4WW5RQ0F1RGI5NzJnc3JROTJUaHhZSm5td0FBemU1alZHX2VpWGRlckpWVFVZYXY3MWZYOEt4Q01RcVZiY2Nra0t6a1JUS25RaDk2Rk5tRDA5YVhtMGdHMktDMHJydWRnTW9lMEFrYk1yTUc2SG9MUndRUEFUUWllTDRpalpHV2wxYzhIT1MzNWwySC16WTl6V2xSdF9NREhFMC1tTlN0a0s1LWlBREdhVUJTTEdlRTYzNV9nR3ZwV2RWbGNUWmdOcjljUHJKZE11Q1BDelBNZ3lVY3lQeGFydXBkZTF6UFdrUWRDanItTnNmRzFLWEJ1OHZDaTNfVWRIOTk4U0FvbDgyRGp3b05vTkVsZ2puSWJCbEJHRE81VkFRNUZHMWFxVjBZS21rMFdCR0JqZzFGUDhoUQ?oc=5",
-   "ts": "2026-12-22T23:20:00+00:00"
+   "cat": "travel",
+   "title": "태국 공항 3곳 자동입국심사, 한국 여권 이용 조건은",
+   "src": "팸타임스 FAM Times",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9Ld2FzOE5CMVpicnFzcThWdldacThTaGZTdVlNcnZYcl9FR095bEFSNklmVjFaZFVMZ21LY0o0WFBUa0MzZXhTVzJqOHo3elZJOWpvWGtDQkptY1h5bkRIS0FITUoyMDBWZnJuV3RB?oc=5",
+   "ts": "2026-12-22T07:08:55+00:00"
   }
  ]
 }
