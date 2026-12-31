@@ -1,14 +1,7 @@
 {
- "updated": "2026-12-30T02:56:27+00:00",
- "date": "2026-12-30",
+ "updated": "2026-12-31T02:58:01+00:00",
+ "date": "2026-12-31",
  "items": [
-  {
-   "cat": "fx",
-   "title": "태국, 외국인 관광객 1인당 450바트 부담금 추진…관광 인프라·안전 투자",
-   "src": "뉴스트래블",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoMmJGS1VaNTF1ZnFsYXZPTVVMNzFQYTJmMW81RmxTSVBfT3IycUI2UkY2MTJGM296VDU4M0kxaW01aVJuRFZ5ZFZ2cDNSLUYtTmNtTy1yY3gyclEwNENuVHBMYjRwUQ?oc=5",
-   "ts": "2026-12-30T00:19:00+00:00"
-  },
   {
    "cat": "weather",
    "title": "세계 주요 도시 날씨 보니…베이징 영하 9도, 방콕 32도",
@@ -17,18 +10,18 @@
    "ts": "2026-12-28T06:14:42+00:00"
   },
   {
+   "cat": "fx",
+   "title": "태국, 외국인 관광객 1인당 450바트 부담금 추진…관광 인프라·안전 투자",
+   "src": "뉴스트래블",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoMmJGS1VaNTF1ZnFsYXZPTVVMNzFQYTJmMW81RmxTSVBfT3IycUI2UkY2MTJGM296VDU4M0kxaW01aVJuRFZ5ZFZ2cDNSLUYtTmNtTy1yY3gyclEwNENuVHBMYjRwUQ?oc=5",
+   "ts": "2026-12-30T00:19:00+00:00"
+  },
+  {
    "cat": "travel",
    "title": "공항 vip입국. 태국 비자 런 : 태국통 | 뉴스케이 태국커뮤니티",
    "src": "뉴스케이",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpaVNYTjh4TEpJVGZzQ19Pb2JKWTh1VUJSZmRCQ3lzenZRMkQ1VG9jZHJYRlFkZktDQkVwaU5wR3psQm1LTXhlTThfdUFwc2lSUnRsbmxqdTM3QQ?oc=5",
    "ts": "2026-12-28T04:11:14+00:00"
-  },
-  {
-   "cat": "travel",
-   "title": "수완나품 공항 입국객 하루 10만 명…심사 안내 증원 지시",
-   "src": "팸타임스 FAM Times",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40SnRMbU5yeVJpQ2FLY084WjBwdkpwS2hXbmdwTHpfMkp2QWdfZWRVNGVVa2lSSmR6UkprSnpVeFd3NlZRUXY2MXJwMThWSTkydlVFTUI5Uk5WUGlqdkQyWGktaE1ES0JfeGMzbUlB?oc=5",
-   "ts": "2026-12-28T01:29:02+00:00"
   }
  ]
 }
